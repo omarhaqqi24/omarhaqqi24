@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
 Synthwave Profile SVG Generator for @omarhaqqi24.
-- Hero & 3 Clickable Contact Cards: translucent monochrome glassmorphic cards with subtle white glowing border
-  and official LinkedIn, Email, and Instagram vector icons.
-- Content Sections: cardless layout with uniform 72x1.5px Synthwave neon top bars,
-  disciplined 1-primary-color-per-section palette, and subtle 1px bottom dividers.
-- Tech Stack: 3-division connected architecture diagram (Security -> Backend -> Infra).
+- Supports GitHub GraphQL API with PROFILE_STATS_TOKEN (PAT secret) to include private
+  repository contributions alongside public stats, with automatic fallback to public API.
+- Hero & 3 Clickable Contact Cards: translucent monochrome glassmorphic cards with subtle
+  white glowing border and official LinkedIn, Email, and Instagram vector icons.
+- Content Sections: cardless layout with uniform 72x1.5px Synthwave neon top bars featuring
+  a smooth left-to-right highlight shimmer animation (native SVG SMIL, supported on GitHub).
+- Tech Stack: 3-division connected architecture diagram with animated glowing pulse nodes
+  traveling from each division header along the tree spines to every branch point.
 - Contributions Graph: 53-week GitHub contribution heatmap rendered in Synthwave gradient
   (Magenta -> Violet -> Cyan) scaled by daily commit intensity (levels 0-4).
 Zero third-party dependencies (Python 3 standard library only).
@@ -24,11 +27,19 @@ ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 
 EXCLUDED_LANGUAGES = {"TeX", "Roff", "Batchfile", "Hack"}
 
+GRAPHQL_LEVEL_MAP = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
+}
+
 FALLBACK_STATS = {
-    "public_repos": 13,
+    "public_repos": 14,
     "followers": 7,
-    "contributions": 142,
-    "active_days": 73,
+    "contributions": 145,
+    "active_days": 70,
     "languages": [
         ("C", 77.6),
         ("TypeScript", 9.0),
@@ -37,7 +48,7 @@ FALLBACK_STATS = {
         ("Blade", 2.4),
         ("Python", 2.0),
     ],
-    "calendar": [],  # Populated dynamically or via deterministic fallback
+    "calendar": [],
 }
 
 FONT_SANS = "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
@@ -48,12 +59,17 @@ BAR_WIDTH = 72
 BAR_HEIGHT = 1.5
 
 
+def get_auth_token() -> str | None:
+    """Prefer PROFILE_STATS_TOKEN (PAT with private contribution access) over GITHUB_TOKEN."""
+    return os.environ.get("PROFILE_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN")
+
+
 def github_get_json(url: str):
     headers = {
         "User-Agent": "omarhaqqi24-profile-generator",
         "Accept": "application/vnd.github+json",
     }
-    token = os.environ.get("GITHUB_TOKEN")
+    token = get_auth_token()
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
@@ -61,22 +77,73 @@ def github_get_json(url: str):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def build_fallback_calendar(active_days_target: int = 73) -> list[tuple[str, int]]:
-    """Deterministic realistic 53-week contribution calendar fallback when offline."""
+def fetch_graphql_contributions(token: str) -> tuple[int, int, list[tuple[str, int]]] | None:
+    """
+    Query GitHub GraphQL API for the full 1-year contribution calendar.
+    When authenticated with a PAT (PROFILE_STATS_TOKEN, scopes: read:user + repo),
+    GitHub includes private repository contributions matching the logged-in profile count.
+    """
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+                contributionLevel
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "omarhaqqi24-profile-generator",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+
+    if "errors" in body:
+        raise RuntimeError(f"GraphQL errors: {body['errors']}")
+
+    cal_obj = body["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    total_contribs = int(cal_obj["totalContributions"])
+    calendar = []
+    active_days = 0
+    for week in cal_obj["weeks"]:
+        for day in week["contributionDays"]:
+            lv = GRAPHQL_LEVEL_MAP.get(day["contributionLevel"], 0)
+            calendar.append((day["date"], lv))
+            if int(day["contributionCount"]) > 0:
+                active_days += 1
+    return total_contribs, active_days, calendar
+
+
+def build_fallback_calendar() -> list[tuple[str, int]]:
+    """Deterministic fallback calendar when offline."""
     today = datetime.now(timezone.utc).date()
-    # Align start to Sunday 52 weeks ago
     days_since_sun = (today.weekday() + 1) % 7
     end_sunday = today - timedelta(days=days_since_sun)
     start_date = end_sunday - timedelta(weeks=52)
     total_days = (today - start_date).days + 1
 
     cal = []
-    # Deterministic pseudo-random pattern with realistic bursts (eBPF, CTF, SIPANTAU sprints)
     for i in range(total_days):
         d = start_date + timedelta(days=i)
         h = (i * 2654435761 + d.month * 97 + d.day * 31) & 0xFFFFFFFF
         bucket = h % 100
-        # Higher density in recent months (Jul-Dec)
         boost = 8 if i > total_days - 180 else 0
         if bucket < (7 + boost):
             level = 4 if bucket < 3 else (3 if bucket < 6 else 2)
@@ -121,33 +188,48 @@ def fetch_github_stats() -> dict:
                 (lang, round((cnt / total) * 100.0, 1)) for lang, cnt in sorted_langs
             ]
     except Exception as exc:
-        print(f"[warn] GitHub API fetch fallback used: {exc}")
+        print(f"[warn] GitHub REST API fallback used: {exc}")
 
-    try:
-        req = urllib.request.Request(
-            f"https://github.com/users/{USERNAME}/contributions",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-        m = re.search(r"(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year", html)
-        if m:
-            stats["contributions"] = int(m.group(1).replace(",", ""))
+    # 1. Try GitHub GraphQL API first (supports private contributions when PROFILE_STATS_TOKEN PAT is set)
+    graphql_ok = False
+    token = get_auth_token()
+    if token:
+        try:
+            gql_res = fetch_graphql_contributions(token)
+            if gql_res:
+                stats["contributions"], stats["active_days"], stats["calendar"] = gql_res
+                graphql_ok = True
+                source = "PROFILE_STATS_TOKEN (PAT)" if os.environ.get("PROFILE_STATS_TOKEN") else "GITHUB_TOKEN"
+                print(f"[info] Contributions synced via GraphQL API ({source})")
+        except Exception as exc:
+            print(f"[warn] GraphQL contributions fetch failed, falling back to public endpoint: {exc}")
 
-        # Extract daily (date, level) pairs
-        pairs = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="([0-4])"', html)
-        if not pairs:
-            pairs = re.findall(r'data-level="([0-4])"[^>]*data-date="(\d{4}-\d{2}-\d{2})"', html)
-            pairs = [(d, lv) for lv, d in pairs]
-        if pairs:
-            pairs.sort(key=lambda x: x[0])
-            stats["calendar"] = [(d, int(lv)) for d, lv in pairs]
-            stats["active_days"] = sum(1 for _, lv in stats["calendar"] if lv > 0)
-    except Exception as exc:
-        print(f"[warn] Contributions fetch fallback used: {exc}")
+    # 2. Fallback to public contributions page
+    if not graphql_ok:
+        try:
+            req = urllib.request.Request(
+                f"https://github.com/users/{USERNAME}/contributions",
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                html = resp.read().decode("utf-8", errors="ignore")
+            m = re.search(r"(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year", html)
+            if m:
+                stats["contributions"] = int(m.group(1).replace(",", ""))
+
+            pairs = re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="([0-4])"', html)
+            if not pairs:
+                pairs = re.findall(r'data-level="([0-4])"[^>]*data-date="(\d{4}-\d{2}-\d{2})"', html)
+                pairs = [(d, lv) for lv, d in pairs]
+            if pairs:
+                pairs.sort(key=lambda x: x[0])
+                stats["calendar"] = [(d, int(lv)) for d, lv in pairs]
+                stats["active_days"] = sum(1 for _, lv in stats["calendar"] if lv > 0)
+        except Exception as exc:
+            print(f"[warn] Public contributions fetch fallback used: {exc}")
 
     if not stats.get("calendar"):
-        stats["calendar"] = build_fallback_calendar(stats["active_days"])
+        stats["calendar"] = build_fallback_calendar()
 
     return stats
 
@@ -161,7 +243,6 @@ def lerp_hex(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> st
 
 
 def synthwave_color_at(t: float) -> str:
-    """Interpolate across Synthwave Magenta (#FF007F) -> Electric Violet (#C77DFF) -> Cyber Cyan (#00F5FF)."""
     magenta = (255, 0, 127)
     violet = (199, 125, 255)
     cyan = (0, 245, 255)
@@ -170,29 +251,55 @@ def synthwave_color_at(t: float) -> str:
     return lerp_hex(violet, cyan, (t - 0.5) * 2.0)
 
 
-def section_defs(prefix: str) -> str:
+def section_defs(prefix: str, extra_defs: str = "") -> str:
     return f"""  <defs>
     <linearGradient id="{prefix}-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF007F"/>
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
-  </defs>
-  <style>
-    .interactive-section {{ transition: opacity 0.2s ease; }}
-    .interactive-section:hover .neon-bar {{ filter: brightness(1.3); }}
-  </style>"""
+
+    <linearGradient id="{prefix}-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="{prefix}-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+{extra_defs}  </defs>"""
 
 
-def top_neon_bar(prefix: str, x: float = 4, y: float = 6) -> str:
-    return f'  <rect class="neon-bar" x="{x:.1f}" y="{y:.1f}" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" rx="0.75" fill="url(#{prefix}-neon-line)"/>'
+def top_neon_bar(prefix: str, bar_id: str, x: float = 4, y: float = 6, delay: str = "0s") -> str:
+    """Uniform 72x1.5px Synthwave neon bar with a visibly glowing left-to-right highlight sweep."""
+    clip_id = f"{prefix}-bar-clip-{bar_id}"
+    return f"""  <clipPath id="{clip_id}">
+    <rect x="{x - 2:.1f}" y="{max(0.0, y - 6):.1f}" width="{BAR_WIDTH + 4}" height="{BAR_HEIGHT + 12:.1f}"/>
+  </clipPath>
+  <rect x="{x:.1f}" y="{y:.1f}" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" rx="0.75" fill="url(#{prefix}-neon-line)"/>
+  <g clip-path="url(#{clip_id})">
+    <rect x="{x - 28:.1f}" y="{y - 0.5:.1f}" width="26" height="{BAR_HEIGHT + 1.0:.1f}" rx="1.2" fill="url(#{prefix}-shimmer)" filter="url(#{prefix}-shimmer-glow)">
+      <animate attributeName="x" from="{x - 28:.1f}" to="{x + BAR_WIDTH + 4:.1f}" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>
+    </rect>
+  </g>"""
 
 
 def bottom_subtle_divider(w: int, h: int) -> str:
     return f'  <!-- Subtle Bottom Section Divider -->\n  <line x1="0" y1="{h - 1}" x2="{w}" y2="{h - 1}" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>'
 
 
-def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int) -> str:
+def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int, shimmer_dur: str = "4.2s", shimmer_delay: str = "0s") -> str:
+    band = max(120, int(cw * 0.28))
+    start_x1 = -band
+    end_x1 = cw + pad * 2 + 40
     return f"""  <defs>
     <clipPath id="{prefix}-clip">
       <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}"/>
@@ -217,8 +324,19 @@ def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int) -> str:
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
+    <!-- Animated glowing white shimmer traveling along the card border -->
+    <linearGradient id="{prefix}-border-shimmer" gradientUnits="userSpaceOnUse" x1="{start_x1}" y1="0" x2="{start_x1 + band}" y2="{ch}">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <animate attributeName="x1" from="{start_x1}" to="{end_x1}" dur="{shimmer_dur}" begin="{shimmer_delay}" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="{start_x1 + band}" to="{end_x1 + band}" dur="{shimmer_dur}" begin="{shimmer_delay}" repeatCount="indefinite"/>
+    </linearGradient>
+
     <filter id="{prefix}-white-glow" x="-6%" y="-18%" width="112%" height="136%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -228,7 +346,6 @@ def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int) -> str:
 
 
 def build_hero_banner() -> str:
-    """Full-width rounded glassmorphic hero card with thin monochrome gradient & glowing white border."""
     w, h, pad, rx = 850, 180, 6, 16
     cw, ch = w - pad * 2, h - pad * 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Muhammad Omar Haqqi - Cybersecurity and Network Engineering">
@@ -239,7 +356,6 @@ def build_hero_banner() -> str:
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#hero-mono-sheen)"/>
     <line x1="{pad + rx + 6}" y1="{pad + 1}" x2="{w - pad - rx - 6}" y2="{pad + 1}" stroke="url(#hero-top-spec)" stroke-width="1"/>
 
-    <!-- Top Meta Row -->
     <text x="34" y="42" font-family="{FONT_MONO}" font-size="11.8">
       <tspan fill="#FF2E97" font-weight="600">@omarhaqqi24</tspan>
       <tspan fill="#64748B">  /  </tspan>
@@ -247,28 +363,24 @@ def build_hero_banner() -> str:
     </text>
     <text x="{w - 34}" y="42" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11.8">Malang, East Java, ID</text>
 
-    <!-- Main Heading -->
     <text x="34" y="94" fill="#F8FAFC" font-family="{FONT_SANS}" font-size="36" font-weight="800" letter-spacing="-0.8">Muhammad Omar <tspan fill="#FF2E97">Haqqi</tspan></text>
 
-    <!-- Subtitle -->
     <text x="34" y="124" font-family="{FONT_SANS}" font-size="15" font-weight="400" fill="#CBD5E1">
       Computer Science Learner focused on <tspan fill="#00F5FF" font-weight="600">Cybersecurity</tspan>, eBPF Kernel Security &amp; <tspan fill="#00F5FF" font-weight="600">Network Engineering</tspan>
     </text>
 
-    <!-- Focus Keywords -->
     <text x="34" y="152" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11.5">
       eBPF WAF Pre-filtering  ·  Linux Access Control  ·  CVE Research  ·  5G Core Testbeds
     </text>
   </g>
 
-  <!-- Subtle Glowing White Border -->
-  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" filter="url(#hero-white-glow)"/>
-  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.8" filter="url(#hero-white-glow)"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="url(#hero-border-shimmer)" stroke-width="2" filter="url(#hero-white-glow)"/>
 </svg>
 """
 
 
-# Official crisp 18x18 vector paths for social icons
 SOCIAL_ICONS = {
     "linkedin": """
       <g transform="translate(20, 17) scale(0.85)" fill="#00F5FF">
@@ -288,13 +400,12 @@ SOCIAL_ICONS = {
 }
 
 
-def build_contact_card(key: str, label: str, handle: str, accent: str) -> str:
-    """Clickable glassmorphic contact card matching the hero card's monochrome glass + glowing white border."""
+def build_contact_card(key: str, label: str, handle: str, accent: str, shimmer_delay: str = "0s") -> str:
     w, h, pad, rx = 276, 54, 5, 11
     cw, ch = w - pad * 2, h - pad * 2
     prefix = f"contact-{key}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}: {escape(handle)}">
-{glass_card_defs(prefix, pad, cw, ch, rx)}
+{glass_card_defs(prefix, pad, cw, ch, rx, shimmer_dur="3.6s", shimmer_delay=shimmer_delay)}
 
   <g clip-path="url(#{prefix}-clip)">
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#{prefix}-glass-fill)"/>
@@ -306,8 +417,9 @@ def build_contact_card(key: str, label: str, handle: str, accent: str) -> str:
     <text x="{w - 18}" y="31" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="11">↗</text>
   </g>
 
-  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.8" filter="url(#{prefix}-white-glow)"/>
-  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.50" stroke-width="1"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.6" filter="url(#{prefix}-white-glow)"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1"/>
+  <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="url(#{prefix}-border-shimmer)" stroke-width="1.8" filter="url(#{prefix}-white-glow)"/>
 </svg>
 """
 
@@ -316,41 +428,39 @@ def build_about_card() -> str:
     w, h = 850, 185
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Muhammad Omar Haqqi">
 {section_defs("about")}
-  <g class="interactive-section">
-    <!-- Left Section: FOCUS & RESEARCH -->
-{top_neon_bar("about", x=4, y=6)}
-    <text x="4" y="34" fill="#FF2E97" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-    <g font-family="{FONT_SANS}" font-size="13.5" fill="#CBD5E1">
-      <text x="4" y="66">
-        <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
-      </text>
-      <text x="4" y="96">
-        <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
-      </text>
-      <text x="4" y="126">
-        <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
-      </text>
-      <text x="4" y="156">
-        <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
-      </text>
-    </g>
+  <!-- Left Section: FOCUS & RESEARCH -->
+{top_neon_bar("about", "left", x=4, y=6, delay="0s")}
+  <text x="4" y="34" fill="#FF2E97" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-    <!-- Subtle Vertical Hairline -->
-    <line x1="518" y1="22" x2="518" y2="{h - 20}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g font-family="{FONT_SANS}" font-size="13.5" fill="#CBD5E1">
+    <text x="4" y="66">
+      <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
+    </text>
+    <text x="4" y="96">
+      <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
+    </text>
+    <text x="4" y="126">
+      <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+    </text>
+    <text x="4" y="156">
+      <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
+    </text>
+  </g>
 
-    <!-- Right Section: $ cat profile.json -->
-{top_neon_bar("about", x=542, y=6)}
-    <text x="542" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+  <line x1="518" y1="22" x2="518" y2="{h - 20}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
-    <g font-family="{FONT_MONO}" font-size="12.2">
-      <text x="542" y="64" fill="#64748B">{{</text>
-      <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
-      <text x="542" y="172" fill="#64748B">}}</text>
-    </g>
+  <!-- Right Section: $ cat profile.json -->
+{top_neon_bar("about", "right", x=542, y=6, delay="0.9s")}
+  <text x="542" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+
+  <g font-family="{FONT_MONO}" font-size="12.2">
+    <text x="542" y="64" fill="#64748B">{{</text>
+    <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
+    <text x="542" y="172" fill="#64748B">}}</text>
   </g>
 
 {bottom_subtle_divider(w, h)}
@@ -359,13 +469,28 @@ def build_about_card() -> str:
 
 
 def build_tech_stack() -> str:
+    """
+    3-division connected architecture diagram with native SVG SMIL animated glowing orbs
+    traveling from each division header down the vertical spine to each branch point,
+    plus animated flow pulses between divisions.
+    """
     w, h = 850, 260
+    extra_defs = """
+    <filter id="stack-orb-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+"""
     divisions = [
         {
             "x": 4,
             "code": "01",
             "title": "SECURITY & KERNEL",
             "accent": "#FF2E97",
+            "base_delay": 0.0,
             "branches": [
                 ("Core Systems", ["C", "Go", "eBPF"], True),
                 ("Hardening", ["AppArmor", "Linux"], False),
@@ -377,6 +502,7 @@ def build_tech_stack() -> str:
             "code": "02",
             "title": "BACKEND & WEB",
             "accent": "#C77DFF",
+            "base_delay": 0.8,
             "branches": [
                 ("Languages", ["Python", "TypeScript"], True),
                 ("Server Side", ["PHP", "Laravel"], False),
@@ -388,6 +514,7 @@ def build_tech_stack() -> str:
             "code": "03",
             "title": "INFRA & NETWORK",
             "accent": "#00F5FF",
+            "base_delay": 1.6,
             "branches": [
                 ("5G & Cloud", ["Open5GS", "K3s"], True),
                 ("Containers", ["Docker", "Nginx"], False),
@@ -398,26 +525,47 @@ def build_tech_stack() -> str:
 
     col_w = 250
     diag_svg = []
-    for cx1, cx2 in [(254, 300), (550, 596)]:
+
+    # Animated horizontal flow connectors between division header nodes
+    for idx_c, (cx1, cx2, flow_col) in enumerate([(254, 300, "#FF2E97"), (550, 596, "#C77DFF")]):
+        delay_c = f"{idx_c * 1.1:.1f}s"
         diag_svg.append(f"""  <line x1="{cx1}" y1="74" x2="{cx2 - 6}" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <polygon points="{cx2 - 6},70.5 {cx2},74 {cx2 - 6},77.5" fill="#FFFFFF" fill-opacity="0.45"/>""")
+  <polygon points="{cx2 - 6},70.5 {cx2},74 {cx2 - 6},77.5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle r="2.2" fill="{flow_col}" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.2s" begin="{delay_c}" repeatCount="indefinite" path="M {cx1},74 L {cx2 - 4},74"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="{delay_c}" repeatCount="indefinite"/>
+  </circle>""")
 
     for div in divisions:
         dx = div["x"]
         accent = div["accent"]
-        diag_svg.append(f"""  <g transform="translate({dx}, 56)">
+        diag_svg.append(f"""  <!-- Division {div['code']}: {div['title']} -->
+  <g transform="translate({dx}, 56)">
     <rect x="0" y="0" width="{col_w}" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="{accent}" stroke-opacity="0.6" stroke-width="1"/>
     <circle cx="16" cy="18" r="3" fill="{accent}"/>
     <text x="28" y="22" fill="{accent}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="0.8">{div['code']} // {escape(div['title'])}</text>
   </g>""")
+
         spine_x = dx + 18
         diag_svg.append(
             f'  <line x1="{spine_x}" y1="92" x2="{spine_x}" y2="220" stroke="{accent}" stroke-opacity="0.35" stroke-width="1.2"/>'
         )
+
         by = 122
-        for group_label, items, is_primary in div["branches"]:
-            diag_svg.append(f"""  <line x1="{spine_x}" y1="{by}" x2="{spine_x + 18}" y2="{by}" stroke="{accent}" stroke-opacity="0.4" stroke-width="1.2"/>
-  <circle cx="{spine_x + 18}" cy="{by}" r="2.2" fill="{accent}"/>""")
+        for b_idx, (group_label, items, is_primary) in enumerate(div["branches"]):
+            tip_x = spine_x + 18
+            diag_svg.append(f"""  <line x1="{spine_x}" y1="{by}" x2="{tip_x}" y2="{by}" stroke="{accent}" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="{tip_x}" cy="{by}" r="2.2" fill="{accent}"/>""")
+
+            # Animated glowing pulse orb traveling from division header down spine to branch tip
+            dur = 2.0 + b_idx * 0.55
+            begin = div["base_delay"] + b_idx * 0.75
+            path_d = f"M {spine_x},92 L {spine_x},{by} L {tip_x},{by}"
+            diag_svg.append(f"""  <circle r="2.7" fill="{accent}" filter="url(#stack-orb-glow)">
+    <animateMotion dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite" path="{path_d}"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>
+  </circle>""")
+
             items_text = "  ·  ".join(items)
             item_color = "#F8FAFC" if is_primary else "#CBD5E1"
             item_weight = "700" if is_primary else "500"
@@ -426,8 +574,8 @@ def build_tech_stack() -> str:
             by += 49
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack and Security Arsenal Diagram">
-{section_defs("stack")}
-{top_neon_bar("stack", x=4, y=6)}
+{section_defs("stack", extra_defs)}
+{top_neon_bar("stack", "main", x=4, y=6, delay="0.4s")}
 
   <text x="4" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TECH STACK &amp; SECURITY ARSENAL</text>
   <text x="{w - 4}" y="34" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="10.5">SYSTEMS ARCHITECTURE MAP</text>
@@ -466,9 +614,10 @@ def build_project_card(
         )
         x_c += (len(t_label) + 1) * 7.3 + 8.0
 
+    delay = f"{(idx - 1) * 0.35:.2f}s"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Project {escape(name)}">
 {section_defs(prefix)}
-{top_neon_bar(prefix, x=4, y=6)}
+{top_neon_bar(prefix, "main", x=4, y=6, delay=delay)}
 
   <text x="4" y="34" fill="{primary}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700">{escape(name)}</text>
   <text x="{w - 4}" y="33" text-anchor="end" fill="{primary}" fill-opacity="0.8" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(badge)}</text>
@@ -526,13 +675,13 @@ def build_stats_card(stats: dict) -> str:
 {section_defs("stats")}
 
   <!-- Left Section: LIVE GITHUB ANALYTICS -->
-{top_neon_bar("stats", x=4, y=6)}
+{top_neon_bar("stats", "left", x=4, y=6, delay="0.2s")}
   <text x="4" y="34" fill="#FF2E97" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
 
   <line x1="406" y1="22" x2="406" y2="{h - 20}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
   <!-- Right Section: TOP CODING LANGUAGES -->
-{top_neon_bar("stats", x=432, y=6)}
+{top_neon_bar("stats", "right", x=432, y=6, delay="1.1s")}
   <text x="432" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
   <text x="{w - 4}" y="34" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="10.5">SYNC {escape(updated_str)}</text>
 
@@ -545,17 +694,10 @@ def build_stats_card(stats: dict) -> str:
 
 
 def build_contributions_graph(stats: dict) -> str:
-    """
-    GitHub-style 53-week 'Contributions in the Last Year' heatmap.
-    Uses a Synthwave palette gradient (Magenta -> Violet -> Cyan across the year)
-    with cell brightness/opacity increasing with daily commit intensity (levels 0-4).
-    """
     w, h = 850, 190
     cal = stats.get("calendar") or build_fallback_calendar()
-    total_contribs = stats.get("contributions", 142)
+    total_contribs = stats.get("contributions", 145)
 
-    # Group calendar entries into week columns starting on Sunday
-    # Parse dates cleanly
     parsed = []
     for d_str, lv in cal:
         try:
@@ -575,8 +717,6 @@ def build_contributions_graph(stats: dict) -> str:
     cell = 11.6
     gap = 3.6
     step = cell + gap
-
-    # Determine total week columns (cap at 53)
     max_col = max(1, min(52, (parsed[-1][0] - first_sun).days // 7))
 
     level_opacity = {1: 0.28, 2: 0.54, 3: 0.78, 4: 1.0}
@@ -589,11 +729,10 @@ def build_contributions_graph(stats: dict) -> str:
         col = (dt - first_sun).days // 7
         if col < 0 or col > 52:
             continue
-        row = (dt.weekday() + 1) % 7  # Sun=0 .. Sat=6
+        row = (dt.weekday() + 1) % 7
         cx = grid_x + col * step
         cy = grid_y + row * step
 
-        # Month label at first Sunday/day of a new month
         m_key = (dt.year, dt.month)
         if m_key not in seen_months and dt.day <= 7:
             seen_months.add(m_key)
@@ -614,14 +753,12 @@ def build_contributions_graph(stats: dict) -> str:
                 f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.4" fill="{col_hex}" fill-opacity="{op:.2f}"{extra}/>'
             )
 
-    # Weekday labels (Mon, Wed, Fri)
     day_labels = [(1, "Mon"), (3, "Wed"), (5, "Fri")]
     day_labels_svg = [
         f'  <text x="4" y="{grid_y + r * step + 9.2:.1f}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">{name}</text>'
         for r, name in day_labels
     ]
 
-    # Legend (Less -> More in Synthwave gradient intensity)
     legend_x = w - 150
     legend_y = 24
     legend_cells = [
@@ -643,13 +780,7 @@ def build_contributions_graph(stats: dict) -> str:
         f'  <text x="{legend_x + 5 * 15 + 4}" y="{legend_y + 9.5}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">More</text>'
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{total_contribs} contributions in the last year">
-  <defs>
-    <linearGradient id="contrib-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#C77DFF"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
-    </linearGradient>
+    extra_defs = """
     <filter id="contrib-peak-glow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="1.4" result="blur"/>
       <feMerge>
@@ -657,9 +788,11 @@ def build_contributions_graph(stats: dict) -> str:
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-  </defs>
+"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{total_contribs} contributions in the last year">
+{section_defs("contrib", extra_defs)}
 
-{top_neon_bar("contrib", x=4, y=6)}
+{top_neon_bar("contrib", "main", x=4, y=6, delay="0.6s")}
   <text x="4" y="34" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.0">
     <tspan fill="#00F5FF">{total_contribs}</tspan>
     <tspan fill="#E2E8F0"> CONTRIBUTIONS IN THE LAST YEAR</tspan>
@@ -680,7 +813,7 @@ def build_footer_bar() -> str:
     bar_x = (w - BAR_WIDTH) / 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Profile Footer">
 {section_defs("footer")}
-{top_neon_bar("footer", x=bar_x, y=6)}
+{top_neon_bar("footer", "main", x=bar_x, y=6, delay="1.2s")}
   <text x="{w / 2:.0f}" y="31" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" fill="#94A3B8">
     Muhammad Omar Haqqi  ·  <tspan fill="#FF2E97">@omarhaqqi24</tspan>  ·  <tspan fill="#00F5FF">@Lab-ICN</tspan>
   </text>
@@ -769,9 +902,9 @@ def main() -> None:
     )
 
     write_svg("hero-banner.svg", build_hero_banner())
-    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", "#00F5FF"))
-    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", "#C77DFF"))
-    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", "#FF2E97"))
+    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", "#00F5FF", "0.0s"))
+    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", "#C77DFF", "0.9s"))
+    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", "#FF2E97", "1.8s"))
     write_svg("about-card.svg", build_about_card())
     write_svg("tech-stack.svg", build_tech_stack())
 

@@ -274,3 +274,93 @@ Details :
   - Updated index.html local cache-buster regex to cleanly replace existing
     query strings with ?t=<timestamp>.
 ================================================================================
+
+================================================================================
+[2027-01-01 16:07:00 +07:00] CHG-011 — Remove local-only hover effects so index.html matches GitHub faithfully
+--------------------------------------------------------------------------------
+Reason  : GitHub blocks custom CSS and pointer hover events inside <img>-embedded
+          SVGs; user requested index.html to strictly mirror real GitHub
+          rendering without local-only hover effects.
+Files   :
+  [MODIFY] index.html
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] history/changes.log
+Details :
+  - Removed CSS hover transitions/transforms/drop-shadows from index.html.
+  - Removed unused :hover <style> rules from SVG templates in generate_svgs.py.
+================================================================================
+
+================================================================================
+[2027-01-01 16:15:00 +07:00] CHG-012 — Add GraphQL PAT support for private contributions + native SVG animations
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Add GitHub GraphQL API + PAT secret (PROFILE_STATS_TOKEN) support
+             so private repository contributions are included accurately.
+          2) Add GitHub-compatible native SVG animations:
+             - Glowing pulse orbs traveling from each division header down the
+               tree spines to each branch point in tech-stack.svg.
+             - Left-to-right highlight shimmer sweeping across every section's
+               horizontal neon top bar.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] .github/workflows/update-profile.yml
+  [MODIFY] README.md
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] history/changes.log
+Details :
+  - Implemented fetch_graphql_contributions() using GitHub GraphQL API with
+    PROFILE_STATS_TOKEN (PAT) priority and automatic fallback to public endpoint.
+  - Added PROFILE_STATS_TOKEN secret passthrough in update-profile.yml.
+  - Added SMIL <animate> left-to-right shimmer sweep on every 72x1.5px section
+    top neon bar across all section SVGs.
+  - Added SMIL <animateMotion> glowing orbs traveling from each division header
+    along tree spines to all branch points + inter-division flow connectors in
+    tech-stack.svg.
+  - Bumped README.md asset cache-buster query string from ?v=4 to ?v=5.
+================================================================================
+
+================================================================================
+[2027-01-01 16:30:00 +07:00] CHG-013 — Glowing border shimmer on Hero & Contact cards + glowing top-bar shimmer
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Add an animated shimmer highlight sweeping along the rounded
+             borders of the hero card and the 3 contact cards.
+          2) Add a visible glow halo around the left-to-right highlight sweep
+             on every section's horizontal neon top bar.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/contact-linkedin.svg
+  [MODIFY] assets/contact-email.svg
+  [MODIFY] assets/contact-instagram.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] history/changes.log
+Details :
+  - Added animated diagonal white border-shimmer linearGradient with
+    userSpaceOnUse x1/x2 SMIL animation + white glow filter on hero-banner.svg
+    and staggered across contact-linkedin.svg, contact-email.svg, and
+    contact-instagram.svg.
+  - Upgraded top_neon_bar() shimmer with expanded vertical clip room and
+    dedicated double-blur <filter> glow around the sweeping Synthwave/white
+    highlight streak across all section SVGs.
+================================================================================

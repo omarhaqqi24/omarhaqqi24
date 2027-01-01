@@ -5,46 +5,73 @@
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
+
+    <linearGradient id="about-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="about-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <style>
-    .interactive-section { transition: opacity 0.2s ease; }
-    .interactive-section:hover .neon-bar { filter: brightness(1.3); }
-  </style>
-  <g class="interactive-section">
-    <!-- Left Section: FOCUS & RESEARCH -->
-  <rect class="neon-bar" x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
-    <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-    <g font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
-      <text x="4" y="66">
-        <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
-      </text>
-      <text x="4" y="96">
-        <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
-      </text>
-      <text x="4" y="126">
-        <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
-      </text>
-      <text x="4" y="156">
-        <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
-      </text>
-    </g>
+  <!-- Left Section: FOCUS & RESEARCH -->
+  <clipPath id="about-bar-clip-left">
+    <rect x="2.0" y="0.0" width="76" height="13.5"/>
+  </clipPath>
+  <rect x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
+  <g clip-path="url(#about-bar-clip-left)">
+    <rect x="-24.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#about-shimmer)" filter="url(#about-shimmer-glow)">
+      <animate attributeName="x" from="-24.0" to="80.0" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-    <!-- Subtle Vertical Hairline -->
-    <line x1="518" y1="22" x2="518" y2="165" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <g font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+    <text x="4" y="66">
+      <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
+    </text>
+    <text x="4" y="96">
+      <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
+    </text>
+    <text x="4" y="126">
+      <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+    </text>
+    <text x="4" y="156">
+      <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
+    </text>
+  </g>
 
-    <!-- Right Section: $ cat profile.json -->
-  <rect class="neon-bar" x="542.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
-    <text x="542" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+  <line x1="518" y1="22" x2="518" y2="165" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
-    <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2">
-      <text x="542" y="64" fill="#64748B">{</text>
-      <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
-      <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
-      <text x="542" y="172" fill="#64748B">}</text>
-    </g>
+  <!-- Right Section: $ cat profile.json -->
+  <clipPath id="about-bar-clip-right">
+    <rect x="540.0" y="0.0" width="76" height="13.5"/>
+  </clipPath>
+  <rect x="542.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
+  <g clip-path="url(#about-bar-clip-right)">
+    <rect x="514.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#about-shimmer)" filter="url(#about-shimmer-glow)">
+      <animate attributeName="x" from="514.0" to="618.0" dur="2.6s" begin="0.9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="542" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+
+  <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2">
+    <text x="542" y="64" fill="#64748B">{</text>
+    <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
+    <text x="542" y="172" fill="#64748B">}</text>
   </g>
 
   <!-- Subtle Bottom Section Divider -->

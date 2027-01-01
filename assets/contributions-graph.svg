@@ -1,10 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="190" viewBox="0 0 850 190" role="img" aria-label="145 contributions in the last year">
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="190" viewBox="0 0 850 190" role="img" aria-label="147 contributions in the last year">
   <defs>
     <linearGradient id="contrib-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF007F"/>
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
+
+    <linearGradient id="contrib-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="contrib-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
     <filter id="contrib-peak-glow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="1.4" result="blur"/>
       <feMerge>
@@ -14,9 +32,17 @@
     </filter>
   </defs>
 
-  <rect class="neon-bar" x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#contrib-neon-line)"/>
+  <clipPath id="contrib-bar-clip-main">
+    <rect x="2.0" y="0.0" width="76" height="13.5"/>
+  </clipPath>
+  <rect x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#contrib-neon-line)"/>
+  <g clip-path="url(#contrib-bar-clip-main)">
+    <rect x="-24.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#contrib-shimmer)" filter="url(#contrib-shimmer-glow)">
+      <animate attributeName="x" from="-24.0" to="80.0" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
   <text x="4" y="34" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.0">
-    <tspan fill="#00F5FF">145</tspan>
+    <tspan fill="#00F5FF">147</tspan>
     <tspan fill="#E2E8F0"> CONTRIBUTIONS IN THE LAST YEAR</tspan>
   </text>
 
@@ -412,7 +438,7 @@
   <rect x="824.4" y="96.4" width="11.6" height="11.6" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>
   <rect x="824.4" y="111.6" width="11.6" height="11.6" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>
   <rect x="824.4" y="126.8" width="11.6" height="11.6" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>
-  <rect x="824.4" y="142.0" width="11.6" height="11.6" rx="2.4" fill="#00F5FF" fill-opacity="0.54"/>
+  <rect x="824.4" y="142.0" width="11.6" height="11.6" rx="2.4" fill="#00F5FF" fill-opacity="0.78"/>
 
   <!-- Subtle Bottom Section Divider -->
   <line x1="0" y1="189" x2="850" y2="189" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>

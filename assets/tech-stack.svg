@@ -5,20 +5,58 @@
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
+
+    <linearGradient id="stack-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="stack-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="stack-orb-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <style>
-    .interactive-section { transition: opacity 0.2s ease; }
-    .interactive-section:hover .neon-bar { filter: brightness(1.3); }
-  </style>
-  <rect class="neon-bar" x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#stack-neon-line)"/>
+  <clipPath id="stack-bar-clip-main">
+    <rect x="2.0" y="0.0" width="76" height="13.5"/>
+  </clipPath>
+  <rect x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#stack-neon-line)"/>
+  <g clip-path="url(#stack-bar-clip-main)">
+    <rect x="-24.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#stack-shimmer)" filter="url(#stack-shimmer-glow)">
+      <animate attributeName="x" from="-24.0" to="80.0" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <text x="4" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TECH STACK &amp; SECURITY ARSENAL</text>
   <text x="846" y="34" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SYSTEMS ARCHITECTURE MAP</text>
 
   <line x1="254" y1="74" x2="294" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
   <polygon points="294,70.5 300,74 294,77.5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle r="2.2" fill="#FF2E97" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.2s" begin="0.0s" repeatCount="indefinite" path="M 254,74 L 296,74"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="0.0s" repeatCount="indefinite"/>
+  </circle>
   <line x1="550" y1="74" x2="590" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
   <polygon points="590,70.5 596,74 590,77.5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle r="2.2" fill="#C77DFF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M 550,74 L 592,74"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Division 01: SECURITY & KERNEL -->
   <g transform="translate(4, 56)">
     <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#FF2E97" stroke-opacity="0.6" stroke-width="1"/>
     <circle cx="16" cy="18" r="3" fill="#FF2E97"/>
@@ -27,16 +65,29 @@
   <line x1="22" y1="92" x2="22" y2="220" stroke="#FF2E97" stroke-opacity="0.35" stroke-width="1.2"/>
   <line x1="22" y1="122" x2="40" y2="122" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="40" cy="122" r="2.2" fill="#FF2E97"/>
+  <circle r="2.7" fill="#FF2E97" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.00s" begin="0.00s" repeatCount="indefinite" path="M 22,92 L 22,122 L 40,122"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="0.00s" repeatCount="indefinite"/>
+  </circle>
   <text x="50" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">CORE SYSTEMS</text>
   <text x="50" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">C  ·  Go  ·  eBPF</text>
   <line x1="22" y1="171" x2="40" y2="171" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="40" cy="171" r="2.2" fill="#FF2E97"/>
+  <circle r="2.7" fill="#FF2E97" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.55s" begin="0.75s" repeatCount="indefinite" path="M 22,92 L 22,171 L 40,171"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.55s" begin="0.75s" repeatCount="indefinite"/>
+  </circle>
   <text x="50" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">HARDENING</text>
   <text x="50" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">AppArmor  ·  Linux</text>
   <line x1="22" y1="220" x2="40" y2="220" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="40" cy="220" r="2.2" fill="#FF2E97"/>
+  <circle r="2.7" fill="#FF2E97" filter="url(#stack-orb-glow)">
+    <animateMotion dur="3.10s" begin="1.50s" repeatCount="indefinite" path="M 22,92 L 22,220 L 40,220"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="3.10s" begin="1.50s" repeatCount="indefinite"/>
+  </circle>
   <text x="50" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">AUDIT TOOLS</text>
   <text x="50" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Burp Suite  ·  Wireshark</text>
+  <!-- Division 02: BACKEND & WEB -->
   <g transform="translate(300, 56)">
     <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#C77DFF" stroke-opacity="0.6" stroke-width="1"/>
     <circle cx="16" cy="18" r="3" fill="#C77DFF"/>
@@ -45,16 +96,29 @@
   <line x1="318" y1="92" x2="318" y2="220" stroke="#C77DFF" stroke-opacity="0.35" stroke-width="1.2"/>
   <line x1="318" y1="122" x2="336" y2="122" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="336" cy="122" r="2.2" fill="#C77DFF"/>
+  <circle r="2.7" fill="#C77DFF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.00s" begin="0.80s" repeatCount="indefinite" path="M 318,92 L 318,122 L 336,122"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="0.80s" repeatCount="indefinite"/>
+  </circle>
   <text x="346" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">LANGUAGES</text>
   <text x="346" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">Python  ·  TypeScript</text>
   <line x1="318" y1="171" x2="336" y2="171" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="336" cy="171" r="2.2" fill="#C77DFF"/>
+  <circle r="2.7" fill="#C77DFF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.55s" begin="1.55s" repeatCount="indefinite" path="M 318,92 L 318,171 L 336,171"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.55s" begin="1.55s" repeatCount="indefinite"/>
+  </circle>
   <text x="346" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">SERVER SIDE</text>
   <text x="346" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">PHP  ·  Laravel</text>
   <line x1="318" y1="220" x2="336" y2="220" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="336" cy="220" r="2.2" fill="#C77DFF"/>
+  <circle r="2.7" fill="#C77DFF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="3.10s" begin="2.30s" repeatCount="indefinite" path="M 318,92 L 318,220 L 336,220"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="3.10s" begin="2.30s" repeatCount="indefinite"/>
+  </circle>
   <text x="346" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">APIS</text>
   <text x="346" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Flask  ·  REST API</text>
+  <!-- Division 03: INFRA & NETWORK -->
   <g transform="translate(596, 56)">
     <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
     <circle cx="16" cy="18" r="3" fill="#00F5FF"/>
@@ -63,14 +127,26 @@
   <line x1="614" y1="92" x2="614" y2="220" stroke="#00F5FF" stroke-opacity="0.35" stroke-width="1.2"/>
   <line x1="614" y1="122" x2="632" y2="122" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="632" cy="122" r="2.2" fill="#00F5FF"/>
+  <circle r="2.7" fill="#00F5FF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.00s" begin="1.60s" repeatCount="indefinite" path="M 614,92 L 614,122 L 632,122"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.00s" begin="1.60s" repeatCount="indefinite"/>
+  </circle>
   <text x="642" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">5G &amp; CLOUD</text>
   <text x="642" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">Open5GS  ·  K3s</text>
   <line x1="614" y1="171" x2="632" y2="171" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="632" cy="171" r="2.2" fill="#00F5FF"/>
+  <circle r="2.7" fill="#00F5FF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="2.55s" begin="2.35s" repeatCount="indefinite" path="M 614,92 L 614,171 L 632,171"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="2.55s" begin="2.35s" repeatCount="indefinite"/>
+  </circle>
   <text x="642" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">CONTAINERS</text>
   <text x="642" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Docker  ·  Nginx</text>
   <line x1="614" y1="220" x2="632" y2="220" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="632" cy="220" r="2.2" fill="#00F5FF"/>
+  <circle r="2.7" fill="#00F5FF" filter="url(#stack-orb-glow)">
+    <animateMotion dur="3.10s" begin="3.10s" repeatCount="indefinite" path="M 614,92 L 614,220 L 632,220"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="3.10s" begin="3.10s" repeatCount="indefinite"/>
+  </circle>
   <text x="642" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">OPERATIONS</text>
   <text x="642" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Shell  ·  Git</text>
 

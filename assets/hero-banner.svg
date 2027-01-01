@@ -23,8 +23,19 @@
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
+    <!-- Animated glowing white shimmer traveling along the card border -->
+    <linearGradient id="hero-border-shimmer" gradientUnits="userSpaceOnUse" x1="-234" y1="0" x2="0" y2="168">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <animate attributeName="x1" from="-234" to="890" dur="4.2s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="1124" dur="4.2s" begin="0s" repeatCount="indefinite"/>
+    </linearGradient>
+
     <filter id="hero-white-glow" x="-6%" y="-18%" width="112%" height="136%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -37,7 +48,6 @@
     <rect x="6" y="6" width="838" height="168" fill="url(#hero-mono-sheen)"/>
     <line x1="28" y1="7" x2="822" y2="7" stroke="url(#hero-top-spec)" stroke-width="1"/>
 
-    <!-- Top Meta Row -->
     <text x="34" y="42" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8">
       <tspan fill="#FF2E97" font-weight="600">@omarhaqqi24</tspan>
       <tspan fill="#64748B">  /  </tspan>
@@ -45,21 +55,18 @@
     </text>
     <text x="816" y="42" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8">Malang, East Java, ID</text>
 
-    <!-- Main Heading -->
     <text x="34" y="94" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8">Muhammad Omar <tspan fill="#FF2E97">Haqqi</tspan></text>
 
-    <!-- Subtitle -->
     <text x="34" y="124" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#CBD5E1">
       Computer Science Learner focused on <tspan fill="#00F5FF" font-weight="600">Cybersecurity</tspan>, eBPF Kernel Security &amp; <tspan fill="#00F5FF" font-weight="600">Network Engineering</tspan>
     </text>
 
-    <!-- Focus Keywords -->
     <text x="34" y="152" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
       eBPF WAF Pre-filtering  ·  Linux Access Control  ·  CVE Research  ·  5G Core Testbeds
     </text>
   </g>
 
-  <!-- Subtle Glowing White Border -->
-  <rect x="6" y="6" width="838" height="168" rx="16" ry="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" filter="url(#hero-white-glow)"/>
-  <rect x="6" y="6" width="838" height="168" rx="16" ry="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1"/>
+  <rect x="6" y="6" width="838" height="168" rx="16" ry="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.8" filter="url(#hero-white-glow)"/>
+  <rect x="6" y="6" width="838" height="168" rx="16" ry="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="6" y="6" width="838" height="168" rx="16" ry="16" fill="none" stroke="url(#hero-border-shimmer)" stroke-width="2" filter="url(#hero-white-glow)"/>
 </svg>
