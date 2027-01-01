@@ -6,16 +6,17 @@
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
 
+    <!-- Pure white shimmer highlight -->
     <linearGradient id="stats-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
-    <filter id="stats-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <filter id="stats-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="blur"/>
@@ -26,12 +27,12 @@
 
   <!-- Left Section: LIVE GITHUB ANALYTICS -->
   <clipPath id="stats-bar-clip-left">
-    <rect x="2.0" y="0.0" width="76" height="13.5"/>
+    <rect x="2.0" y="0.0" width="76" height="13.0"/>
   </clipPath>
-  <rect x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#stats-neon-line)"/>
+  <rect x="4.0" y="6.0" width="72" height="1.0" rx="0.5" fill="url(#stats-neon-line)"/>
   <g clip-path="url(#stats-bar-clip-left)">
-    <rect x="-24.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#stats-shimmer)" filter="url(#stats-shimmer-glow)">
-      <animate attributeName="x" from="-24.0" to="80.0" dur="2.6s" begin="0.2s" repeatCount="indefinite"/>
+    <rect x="-22.0" y="5.75" width="24" height="1.50" rx="0.75" fill="url(#stats-shimmer)" filter="url(#stats-shimmer-glow)">
+      <animate attributeName="x" from="-22.0" to="80.0" dur="2.6s" begin="0.2s" repeatCount="indefinite"/>
     </rect>
   </g>
   <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
@@ -40,12 +41,12 @@
 
   <!-- Right Section: TOP CODING LANGUAGES -->
   <clipPath id="stats-bar-clip-right">
-    <rect x="430.0" y="0.0" width="76" height="13.5"/>
+    <rect x="430.0" y="0.0" width="76" height="13.0"/>
   </clipPath>
-  <rect x="432.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#stats-neon-line)"/>
+  <rect x="432.0" y="6.0" width="72" height="1.0" rx="0.5" fill="url(#stats-neon-line)"/>
   <g clip-path="url(#stats-bar-clip-right)">
-    <rect x="404.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#stats-shimmer)" filter="url(#stats-shimmer-glow)">
-      <animate attributeName="x" from="404.0" to="508.0" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
+    <rect x="406.0" y="5.75" width="24" height="1.50" rx="0.75" fill="url(#stats-shimmer)" filter="url(#stats-shimmer-glow)">
+      <animate attributeName="x" from="406.0" to="508.0" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
     </rect>
   </g>
   <text x="432" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
@@ -53,7 +54,7 @@
 
   <g transform="translate(4, 62)">
     <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">CONTRIBUTIONS</text>
-    <text x="0" y="30" fill="#00F5FF" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">227</text>
+    <text x="0" y="30" fill="#00F5FF" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">148</text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">Last 12 months</text>
   </g>
   <g transform="translate(206, 62)">
@@ -72,34 +73,34 @@
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">GitHub network</text>
   </g>
   <g>
-    <text x="432" y="62" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
-    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">77.0%</text>
+    <text x="432" y="62" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
+    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">40.1%</text>
     <rect x="432" y="69" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="69" width="318.8" height="4.5" rx="2.25" fill="#FF2E97"/>
+    <rect x="432" y="69" width="166.0" height="4.5" rx="2.25" fill="#FF2E97"/>
   </g>
   <g>
-    <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TypeScript</text>
-    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">8.9%</text>
+    <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
+    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">24.9%</text>
     <rect x="432" y="96" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="96" width="36.8" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="96" width="103.1" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="116" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
-    <text x="846" y="116" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">4.0%</text>
+    <text x="432" y="116" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
+    <text x="846" y="116" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">23.7%</text>
     <rect x="432" y="123" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="123" width="16.6" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="123" width="98.1" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="143" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
-    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.8%</text>
+    <text x="432" y="143" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">HTML</text>
+    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">5.7%</text>
     <rect x="432" y="150" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="150" width="15.7" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="150" width="23.6" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
-    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">2.7%</text>
+    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
+    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.3%</text>
     <rect x="432" y="177" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="177" width="11.2" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="177" width="13.7" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
 
   <!-- Subtle Bottom Section Divider -->

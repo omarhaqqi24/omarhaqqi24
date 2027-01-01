@@ -6,16 +6,17 @@
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
 
+    <!-- Pure white shimmer highlight -->
     <linearGradient id="footer-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
-    <filter id="footer-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <filter id="footer-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="blur"/>
@@ -24,12 +25,12 @@
     </filter>
   </defs>
   <clipPath id="footer-bar-clip-main">
-    <rect x="387.0" y="0.0" width="76" height="13.5"/>
+    <rect x="387.0" y="0.0" width="76" height="13.0"/>
   </clipPath>
-  <rect x="389.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#footer-neon-line)"/>
+  <rect x="389.0" y="6.0" width="72" height="1.0" rx="0.5" fill="url(#footer-neon-line)"/>
   <g clip-path="url(#footer-bar-clip-main)">
-    <rect x="361.0" y="5.5" width="26" height="2.5" rx="1.2" fill="url(#footer-shimmer)" filter="url(#footer-shimmer-glow)">
-      <animate attributeName="x" from="361.0" to="465.0" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
+    <rect x="363.0" y="5.75" width="24" height="1.50" rx="0.75" fill="url(#footer-shimmer)" filter="url(#footer-shimmer-glow)">
+      <animate attributeName="x" from="363.0" to="465.0" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
     </rect>
   </g>
   <text x="425" y="31" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94A3B8">

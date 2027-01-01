@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="276" height="54" viewBox="0 0 276 54" role="img" aria-label="Email: muhammadomarhaqqi@gmail.com">
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="54" viewBox="0 0 246 54" role="img" aria-label="Email: muhammadomarhaqqi@gmail.com">
   <defs>
     <clipPath id="contact-email-clip">
-      <rect x="5" y="5" width="266" height="44" rx="11" ry="11"/>
+      <rect x="4" y="4" width="238" height="46" rx="10" ry="10"/>
     </clipPath>
 
     <linearGradient id="contact-email-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -23,15 +23,14 @@
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
-    <!-- Animated glowing white shimmer traveling along the card border -->
-    <linearGradient id="contact-email-border-shimmer" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="44">
+    <linearGradient id="contact-email-border-shimmer" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="0" y2="46">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
       <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.65"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
       <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.65"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <animate attributeName="x1" from="-120" to="316" dur="3.6s" begin="0.9s" repeatCount="indefinite"/>
-      <animate attributeName="x2" from="0" to="436" dur="3.6s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="x1" from="-100" to="286" dur="3.6s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="386" dur="3.6s" begin="0.9s" repeatCount="indefinite"/>
     </linearGradient>
 
     <filter id="contact-email-white-glow" x="-6%" y="-18%" width="112%" height="136%">
@@ -44,20 +43,20 @@
   </defs>
 
   <g clip-path="url(#contact-email-clip)">
-    <rect x="5" y="5" width="266" height="44" fill="url(#contact-email-glass-fill)"/>
-    <rect x="5" y="5" width="266" height="44" fill="url(#contact-email-mono-sheen)"/>
-    <line x1="20" y1="6" x2="256" y2="6" stroke="url(#contact-email-top-spec)" stroke-width="1"/>
+    <rect x="4" y="4" width="238" height="46" fill="url(#contact-email-glass-fill)"/>
+    <rect x="4" y="4" width="238" height="46" fill="url(#contact-email-mono-sheen)"/>
+    <line x1="18" y1="5" x2="228" y2="5" stroke="url(#contact-email-top-spec)" stroke-width="1"/>
     
-      <g transform="translate(20, 17) scale(0.85)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
       </g>
-    <text x="48" y="24" fill="#C77DFF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">EMAIL</text>
-    <text x="48" y="39" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500">muhammadomarhaqqi@gmail.com</text>
-    <text x="258" y="31" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">↗</text>
+    <text x="37" y="23" fill="#C77DFF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.7">EMAIL</text>
+    <text x="37" y="37.5" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="500">muhammadomarhaqqi@gmail.com</text>
+    <text x="233" y="30" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">↗</text>
   </g>
 
-  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.6" filter="url(#contact-email-white-glow)"/>
-  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1"/>
-  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="url(#contact-email-border-shimmer)" stroke-width="1.8" filter="url(#contact-email-white-glow)"/>
+  <rect x="4" y="4" width="238" height="46" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.6" filter="url(#contact-email-white-glow)"/>
+  <rect x="4" y="4" width="238" height="46" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1"/>
+  <rect x="4" y="4" width="238" height="46" rx="10" ry="10" fill="none" stroke="url(#contact-email-border-shimmer)" stroke-width="1.8" filter="url(#contact-email-white-glow)"/>
 </svg>

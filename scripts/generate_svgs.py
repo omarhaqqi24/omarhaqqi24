@@ -3,14 +3,14 @@
 Synthwave Profile SVG Generator for @omarhaqqi24.
 - Supports GitHub GraphQL API with PROFILE_STATS_TOKEN (PAT secret) to include private
   repository contributions alongside public stats, with automatic fallback to public API.
-- Hero & 3 Clickable Contact Cards: translucent monochrome glassmorphic cards with subtle
-  white glowing border and official LinkedIn, Email, and Instagram vector icons.
-- Content Sections: cardless layout with uniform 72x1.5px Synthwave neon top bars featuring
-  a smooth left-to-right highlight shimmer animation (native SVG SMIL, supported on GitHub).
-- Tech Stack: 3-division connected architecture diagram with animated glowing pulse nodes
-  traveling from each division header along the tree spines to every branch point.
-- Contributions Graph: 53-week GitHub contribution heatmap rendered in Synthwave gradient
-  (Magenta -> Violet -> Cyan) scaled by daily commit intensity (levels 0-4).
+- Top Row (Left 69%): Compact glassmorphic Hero Card + 3 clickable Contact Cards with official
+  LinkedIn, Email, and Instagram icons and animated glowing white border shimmers.
+- Top Row (Right 29%): Front-facing colored Ultraman Head ASCII Art (crest to chin) in classic
+  Ultraman metallic silver, luminous golden-yellow eyes, and crimson red side accents.
+- Content Sections: Cardless layout with thin 72x1px Synthwave neon top bars featuring a pure
+  white glowing left-to-right shimmer animation and subtle 1px bottom dividers.
+- Tech Stack: 3-division connected architecture diagram with animated glowing pulse nodes.
+- Contributions Graph: 53-week GitHub contribution heatmap in Synthwave gradient.
 Zero third-party dependencies (Python 3 standard library only).
 """
 
@@ -38,7 +38,7 @@ GRAPHQL_LEVEL_MAP = {
 FALLBACK_STATS = {
     "public_repos": 14,
     "followers": 7,
-    "contributions": 145,
+    "contributions": 147,
     "active_days": 70,
     "languages": [
         ("C", 77.6),
@@ -54,9 +54,9 @@ FALLBACK_STATS = {
 FONT_SANS = "'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# Uniform section top neon bar dimensions
+# Uniform sleek 1px section top neon bar dimensions
 BAR_WIDTH = 72
-BAR_HEIGHT = 1.5
+BAR_HEIGHT = 1.0
 
 
 def get_auth_token() -> str | None:
@@ -78,11 +78,6 @@ def github_get_json(url: str):
 
 
 def fetch_graphql_contributions(token: str) -> tuple[int, int, list[tuple[str, int]]] | None:
-    """
-    Query GitHub GraphQL API for the full 1-year contribution calendar.
-    When authenticated with a PAT (PROFILE_STATS_TOKEN, scopes: read:user + repo),
-    GitHub includes private repository contributions matching the logged-in profile count.
-    """
     query = """
     query($login: String!) {
       user(login: $login) {
@@ -132,7 +127,6 @@ def fetch_graphql_contributions(token: str) -> tuple[int, int, list[tuple[str, i
 
 
 def build_fallback_calendar() -> list[tuple[str, int]]:
-    """Deterministic fallback calendar when offline."""
     today = datetime.now(timezone.utc).date()
     days_since_sun = (today.weekday() + 1) % 7
     end_sunday = today - timedelta(days=days_since_sun)
@@ -190,7 +184,6 @@ def fetch_github_stats() -> dict:
     except Exception as exc:
         print(f"[warn] GitHub REST API fallback used: {exc}")
 
-    # 1. Try GitHub GraphQL API first (supports private contributions when PROFILE_STATS_TOKEN PAT is set)
     graphql_ok = False
     token = get_auth_token()
     if token:
@@ -204,7 +197,6 @@ def fetch_github_stats() -> dict:
         except Exception as exc:
             print(f"[warn] GraphQL contributions fetch failed, falling back to public endpoint: {exc}")
 
-    # 2. Fallback to public contributions page
     if not graphql_ok:
         try:
             req = urllib.request.Request(
@@ -252,6 +244,7 @@ def synthwave_color_at(t: float) -> str:
 
 
 def section_defs(prefix: str, extra_defs: str = "") -> str:
+    """Thin Synthwave neon bar gradient + pure white glowing shimmer highlight."""
     return f"""  <defs>
     <linearGradient id="{prefix}-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FF007F"/>
@@ -259,16 +252,17 @@ def section_defs(prefix: str, extra_defs: str = "") -> str:
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
 
+    <!-- Pure white shimmer highlight -->
     <linearGradient id="{prefix}-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#00F5FF" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FF2E97" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
-    <filter id="{prefix}-shimmer-glow" x="-60%" y="-350%" width="220%" height="800%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <filter id="{prefix}-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="blur"/>
@@ -279,15 +273,15 @@ def section_defs(prefix: str, extra_defs: str = "") -> str:
 
 
 def top_neon_bar(prefix: str, bar_id: str, x: float = 4, y: float = 6, delay: str = "0s") -> str:
-    """Uniform 72x1.5px Synthwave neon bar with a visibly glowing left-to-right highlight sweep."""
+    """Thin 72x1px Synthwave neon bar with a pure white glowing left-to-right highlight sweep."""
     clip_id = f"{prefix}-bar-clip-{bar_id}"
     return f"""  <clipPath id="{clip_id}">
     <rect x="{x - 2:.1f}" y="{max(0.0, y - 6):.1f}" width="{BAR_WIDTH + 4}" height="{BAR_HEIGHT + 12:.1f}"/>
   </clipPath>
-  <rect x="{x:.1f}" y="{y:.1f}" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" rx="0.75" fill="url(#{prefix}-neon-line)"/>
+  <rect x="{x:.1f}" y="{y:.1f}" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" rx="0.5" fill="url(#{prefix}-neon-line)"/>
   <g clip-path="url(#{clip_id})">
-    <rect x="{x - 28:.1f}" y="{y - 0.5:.1f}" width="26" height="{BAR_HEIGHT + 1.0:.1f}" rx="1.2" fill="url(#{prefix}-shimmer)" filter="url(#{prefix}-shimmer-glow)">
-      <animate attributeName="x" from="{x - 28:.1f}" to="{x + BAR_WIDTH + 4:.1f}" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>
+    <rect x="{x - 26:.1f}" y="{y - 0.25:.2f}" width="24" height="{BAR_HEIGHT + 0.5:.2f}" rx="0.75" fill="url(#{prefix}-shimmer)" filter="url(#{prefix}-shimmer-glow)">
+      <animate attributeName="x" from="{x - 26:.1f}" to="{x + BAR_WIDTH + 4:.1f}" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>
     </rect>
   </g>"""
 
@@ -297,7 +291,7 @@ def bottom_subtle_divider(w: int, h: int) -> str:
 
 
 def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int, shimmer_dur: str = "4.2s", shimmer_delay: str = "0s") -> str:
-    band = max(120, int(cw * 0.28))
+    band = max(100, int(cw * 0.28))
     start_x1 = -band
     end_x1 = cw + pad * 2 + 40
     return f"""  <defs>
@@ -324,7 +318,6 @@ def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int, shimmer_du
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
     </linearGradient>
 
-    <!-- Animated glowing white shimmer traveling along the card border -->
     <linearGradient id="{prefix}-border-shimmer" gradientUnits="userSpaceOnUse" x1="{start_x1}" y1="0" x2="{start_x1 + band}" y2="{ch}">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
       <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.65"/>
@@ -346,31 +339,35 @@ def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int, shimmer_du
 
 
 def build_hero_banner() -> str:
-    w, h, pad, rx = 850, 180, 6, 16
+    """Left-column (75% width) glassmorphic hero card sized to pair seamlessly with Ultraman Tiga ASCII Art on the right."""
+    w, h, pad, rx = 636, 178, 6, 16
     cw, ch = w - pad * 2, h - pad * 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Muhammad Omar Haqqi - Cybersecurity and Network Engineering">
-{glass_card_defs("hero", pad, cw, ch, rx)}
+{glass_card_defs("hero", pad, cw, ch, rx, shimmer_dur="4.2s", shimmer_delay="0s")}
 
   <g clip-path="url(#hero-clip)">
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#hero-glass-fill)"/>
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#hero-mono-sheen)"/>
     <line x1="{pad + rx + 6}" y1="{pad + 1}" x2="{w - pad - rx - 6}" y2="{pad + 1}" stroke="url(#hero-top-spec)" stroke-width="1"/>
 
-    <text x="34" y="42" font-family="{FONT_MONO}" font-size="11.8">
+    <text x="30" y="38" font-family="{FONT_MONO}" font-size="11.2">
       <tspan fill="#FF2E97" font-weight="600">@omarhaqqi24</tspan>
       <tspan fill="#64748B">  /  </tspan>
       <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
     </text>
-    <text x="{w - 34}" y="42" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11.8">Malang, East Java, ID</text>
+    <text x="{w - 30}" y="38" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11">Malang, East Java, ID</text>
 
-    <text x="34" y="94" fill="#F8FAFC" font-family="{FONT_SANS}" font-size="36" font-weight="800" letter-spacing="-0.8">Muhammad Omar <tspan fill="#FF2E97">Haqqi</tspan></text>
+    <text x="30" y="84" fill="#F8FAFC" font-family="{FONT_SANS}" font-size="33" font-weight="800" letter-spacing="-0.6">Muhammad Omar <tspan fill="#FF2E97">Haqqi</tspan></text>
 
-    <text x="34" y="124" font-family="{FONT_SANS}" font-size="15" font-weight="400" fill="#CBD5E1">
-      Computer Science Learner focused on <tspan fill="#00F5FF" font-weight="600">Cybersecurity</tspan>, eBPF Kernel Security &amp; <tspan fill="#00F5FF" font-weight="600">Network Engineering</tspan>
+    <text x="30" y="111" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="#CBD5E1">
+      Computer Science Learner focused on <tspan fill="#00F5FF" font-weight="600">Cybersecurity</tspan>,
+    </text>
+    <text x="30" y="131" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="#CBD5E1">
+      eBPF Kernel Security &amp; <tspan fill="#00F5FF" font-weight="600">Network Engineering</tspan>
     </text>
 
-    <text x="34" y="152" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11.5">
-      eBPF WAF Pre-filtering  ·  Linux Access Control  ·  CVE Research  ·  5G Core Testbeds
+    <text x="30" y="156" fill="#94A3B8" font-family="{FONT_MONO}" font-size="10.6">
+      eBPF WAF Pre-filtering  ·  Linux Access Control  ·  CVE Research  ·  5G Core
     </text>
   </g>
 
@@ -383,16 +380,16 @@ def build_hero_banner() -> str:
 
 SOCIAL_ICONS = {
     "linkedin": """
-      <g transform="translate(20, 17) scale(0.85)" fill="#00F5FF">
+      <g transform="translate(13, 18) scale(0.75)" fill="#00F5FF">
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
       </g>""",
     "email": """
-      <g transform="translate(20, 17) scale(0.85)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
       </g>""",
     "instagram": """
-      <g transform="translate(20, 17) scale(0.85)" fill="none" stroke="#FF2E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="#FF2E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -400,8 +397,9 @@ SOCIAL_ICONS = {
 }
 
 
-def build_contact_card(key: str, label: str, handle: str, accent: str, shimmer_delay: str = "0s") -> str:
-    w, h, pad, rx = 276, 54, 5, 11
+def build_contact_card(key: str, label: str, handle: str, accent: str, w: int, shimmer_delay: str = "0s") -> str:
+    """Compact clickable glassmorphic contact card tailored to fit neatly under the 69% hero card."""
+    h, pad, rx = 54, 4, 10
     cw, ch = w - pad * 2, h - pad * 2
     prefix = f"contact-{key}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}: {escape(handle)}">
@@ -412,14 +410,162 @@ def build_contact_card(key: str, label: str, handle: str, accent: str, shimmer_d
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#{prefix}-mono-sheen)"/>
     <line x1="{pad + rx + 4}" y1="{pad + 1}" x2="{w - pad - rx - 4}" y2="{pad + 1}" stroke="url(#{prefix}-top-spec)" stroke-width="1"/>
     {SOCIAL_ICONS[key]}
-    <text x="48" y="24" fill="{accent}" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="0.8">{escape(label.upper())}</text>
-    <text x="48" y="39" fill="#E2E8F0" font-family="{FONT_MONO}" font-size="11.2" font-weight="500">{escape(handle)}</text>
-    <text x="{w - 18}" y="31" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="11">↗</text>
+    <text x="37" y="23" fill="{accent}" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="0.7">{escape(label.upper())}</text>
+    <text x="37" y="37.5" fill="#E2E8F0" font-family="{FONT_MONO}" font-size="9.2" font-weight="500">{escape(handle)}</text>
+    <text x="{w - 13}" y="30" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">↗</text>
   </g>
 
   <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.6" filter="url(#{prefix}-white-glow)"/>
   <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1"/>
   <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="url(#{prefix}-border-shimmer)" stroke-width="1.8" filter="url(#{prefix}-white-glow)"/>
+</svg>
+"""
+
+
+# Clean 10-color cel-shaded vector/cartoon pixel-block palette & symmetrical 37x35 grid
+# inspired by refs/ultraman-ref.png (Ultraman Tiga head, crest to chin)
+ULTRAMAN_PALETTE = {
+    "H": "#F8FAFC",  # Bright vector silver highlight
+    "S": "#D6DCE8",  # Clean flat cartoon silver
+    "D": "#8E9AB2",  # Flat cel-shaded silver groove / contour
+    "K": "#2F3747",  # Crisp cartoon dark line (mouth recess)
+    "C": "#00F5FF",  # Vivid cyan crystal center
+    "c": "#00B8D9",  # Cyan crystal bevel
+    "G": "#FFD60A",  # Vivid vector gold fins (temple & cheek)
+    "g": "#E09F00",  # Flat gold lower shade
+    "E": "#FFF580",  # Luminous cartoon yellow eyes (upper/center)
+    "e": "#E6CB3E",  # Flat yellow eye cel-shade (lower)
+}
+
+ULTRAMAN_HALF_ROWS = [
+    "...................",
+    "..................H",
+    ".................SH",
+    "................SSH",
+    "...............DSSH",
+    "...............DSSH",
+    "..............DDSSH",
+    "............DSDDSSH",
+    "...........SSSDDSSH",
+    ".........SSSSSDDSSH",
+    "........GSSSSSDDSSH",
+    "......GGgSSSSSDDSSH",
+    ".....DGGgSSSSSSDSSH",
+    ".....DGGgSSSSSSDSHH",
+    ".....DGGgSSSSSSSDDC",
+    "....SDGGgSSSSSSSDcC",
+    "....SDGGgSSSSSSDcCC",
+    "SSSSDSSGgSSSSSSSDcC",
+    "HHSSDSSSGSSSSSSSSDC",
+    ".DDSSSSSSSSSSSSSSSH",
+    ".GGSSSDDEEEEEDSSSSH",
+    ".GGgSSDEEEEEEEDSSSH",
+    ".DGGgSDEEEEEeeDSSSH",
+    "..GGgSSDDeeeeDDSSSH",
+    "..DGGgSSSDDDSSSSSSH",
+    "...GGgSSSSSSSSSSSSH",
+    "....GGgSSSSSSSSSSSH",
+    ".....GGSSSSSSSSSSSH",
+    "......GSSSSSSSSSSDS",
+    ".......SSSSSDKKKKKK",
+    "........SSSSSDSSSSS",
+    ".........SSSSDDSSSH",
+    "..........SSSDDDSSH",
+    "............SSDDSSH",
+    "..............DDDDD",
+]
+
+ULTRAMAN_GRID = [row + row[:-1][::-1] for row in ULTRAMAN_HALF_ROWS]
+
+
+def build_ultraman_ascii() -> str:
+    """
+    Cel-shaded vector/cartoon pixel-block ASCII art (Unicode full-block '█') modeled on
+    refs/ultraman-ref.png (Ultraman Tiga head, crest to chin). Uses a clean 10-color flat
+    symmetrical palette with a subtle breathing glow on the cyan forehead crystal.
+    """
+    w, h = 196, 240
+    block_char = "\u2588"  # Full block '█'
+    crystal_keys = {"C", "c"}
+
+    def render_runs(row_chars: list[tuple[str, str]]) -> str:
+        out = []
+        cur_col = None
+        buf = []
+        for ch, col in row_chars:
+            if col != cur_col:
+                if buf:
+                    txt = "".join(buf)
+                    if cur_col:
+                        out.append(f'<tspan fill="{cur_col}">{txt}</tspan>')
+                    else:
+                        out.append(txt)
+                cur_col = col
+                buf = [ch]
+            else:
+                buf.append(ch)
+        if buf:
+            txt = "".join(buf)
+            if cur_col:
+                out.append(f'<tspan fill="{cur_col}">{txt}</tspan>')
+            else:
+                out.append(txt)
+        return "".join(out)
+
+    base_lines = []
+    crystal_lines = []
+    y_start = 8.0
+    line_step = 6.65
+    cx = w / 2.0
+
+    for r_idx, row in enumerate(ULTRAMAN_GRID):
+        y = y_start + r_idx * line_step
+        base_chars = []
+        crys_chars = []
+        has_crystal = False
+
+        for key in row:
+            if key == ".":
+                base_chars.append((" ", ""))
+                crys_chars.append((" ", ""))
+            else:
+                col = ULTRAMAN_PALETTE[key]
+                base_chars.append((block_char, col))
+                if key in crystal_keys:
+                    has_crystal = True
+                    crys_chars.append((block_char, col))
+                else:
+                    crys_chars.append((" ", ""))
+
+        base_lines.append(
+            f'    <text x="{cx:.1f}" y="{y:.2f}" text-anchor="middle" xml:space="preserve">{render_runs(base_chars)}</text>'
+        )
+        if has_crystal:
+            crystal_lines.append(
+                f'    <text x="{cx:.1f}" y="{y:.2f}" text-anchor="middle" xml:space="preserve">{render_runs(crys_chars)}</text>'
+            )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Ultraman Head Pixel Block ASCII Art">
+  <defs>
+    <filter id="ultraman-crystal-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Pixel-Block Ultraman Head Layer (sampled from refs/ultraman-ref.png) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1">
+{chr(10).join(base_lines)}
+  </g>
+
+  <!-- Subtle Breathing Cyan Glow on Forehead Crystal -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1" filter="url(#ultraman-crystal-glow)">
+    <animate attributeName="opacity" values="0.72;1;0.72" dur="3.0s" repeatCount="indefinite"/>
+{chr(10).join(crystal_lines)}
+  </g>
 </svg>
 """
 
@@ -469,11 +615,6 @@ def build_about_card() -> str:
 
 
 def build_tech_stack() -> str:
-    """
-    3-division connected architecture diagram with native SVG SMIL animated glowing orbs
-    traveling from each division header down the vertical spine to each branch point,
-    plus animated flow pulses between divisions.
-    """
     w, h = 850, 260
     extra_defs = """
     <filter id="stack-orb-glow" x="-120%" y="-120%" width="340%" height="340%">
@@ -526,7 +667,6 @@ def build_tech_stack() -> str:
     col_w = 250
     diag_svg = []
 
-    # Animated horizontal flow connectors between division header nodes
     for idx_c, (cx1, cx2, flow_col) in enumerate([(254, 300, "#FF2E97"), (550, 596, "#C77DFF")]):
         delay_c = f"{idx_c * 1.1:.1f}s"
         diag_svg.append(f"""  <line x1="{cx1}" y1="74" x2="{cx2 - 6}" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
@@ -557,7 +697,6 @@ def build_tech_stack() -> str:
             diag_svg.append(f"""  <line x1="{spine_x}" y1="{by}" x2="{tip_x}" y2="{by}" stroke="{accent}" stroke-opacity="0.4" stroke-width="1.2"/>
   <circle cx="{tip_x}" cy="{by}" r="2.2" fill="{accent}"/>""")
 
-            # Animated glowing pulse orb traveling from division header down spine to branch tip
             dur = 2.0 + b_idx * 0.55
             begin = div["base_delay"] + b_idx * 0.75
             path_d = f"M {spine_x},92 L {spine_x},{by} L {tip_x},{by}"
@@ -696,7 +835,7 @@ def build_stats_card(stats: dict) -> str:
 def build_contributions_graph(stats: dict) -> str:
     w, h = 850, 190
     cal = stats.get("calendar") or build_fallback_calendar()
-    total_contribs = stats.get("contributions", 145)
+    total_contribs = stats.get("contributions", 147)
 
     parsed = []
     for d_str, lv in cal:
@@ -902,9 +1041,10 @@ def main() -> None:
     )
 
     write_svg("hero-banner.svg", build_hero_banner())
-    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", "#00F5FF", "0.0s"))
-    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", "#C77DFF", "0.9s"))
-    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", "#FF2E97", "1.8s"))
+    write_svg("ultraman-head.svg", build_ultraman_ascii())
+    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", "#00F5FF", 202, "0.0s"))
+    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", "#C77DFF", 246, "0.9s"))
+    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", "#FF2E97", 182, "1.8s"))
     write_svg("about-card.svg", build_about_card())
     write_svg("tech-stack.svg", build_tech_stack())
 

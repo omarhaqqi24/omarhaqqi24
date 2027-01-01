@@ -364,3 +364,98 @@ Details :
     dedicated double-blur <filter> glow around the sweeping Synthwave/white
     highlight streak across all section SVGs.
 ================================================================================
+
+================================================================================
+[2027-01-01 17:19:00 +07:00] CHG-014 — Thinner 1px white-glow top bars + front-facing colored Ultraman Head ASCII Art
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Make the horizontal neon bar above each section thinner, with a
+             pure white glowing shimmer highlight.
+          2) Shorten the width of the top section (Hero + Contacts) and place a
+             custom front-facing colored Ultraman Head ASCII Art (top of head
+             to chin only, original Ultraman colors, staring straight forward)
+             in the right-hand space beside it.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [NEW]    assets/ultraman-head.svg
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/contact-linkedin.svg
+  [MODIFY] assets/contact-email.svg
+  [MODIFY] assets/contact-instagram.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] README.md
+  [MODIFY] index.html
+  [MODIFY] history/changes.log
+Details :
+  - Thinned all uniform section top neon bars from 1.5px to 1.0px and changed
+    the sweeping shimmer gradient to pure white (#FFFFFF) with glow filter.
+  - Created assets/ultraman-head.svg (250x240) with a strictly symmetrical
+    35x22 front-facing Ultraman head ASCII art (crest to chin) in metallic
+    silver (#F8FAFC/#CBD5E1/#94A3B8), luminous golden-yellow eyes (#FEF9C3/
+    #FDE047/#EAB308 with breathing glow), and classic crimson red side accents.
+  - Resized hero-banner.svg (586x178, 69% width) and 3 contact cards (184/226/
+    168x54) to sit cleanly on the left beside ultraman-head.svg (29% right).
+  - Bumped README.md asset cache-buster query string from ?v=5 to ?v=6 and
+    added float/clear alignment parity to index.html.
+================================================================================
+
+================================================================================
+[2027-01-01 17:45:00 +07:00] CHG-015 — Pixel-block Ultraman Tiga ASCII art sampled from refs/ultraman-ref.png
+--------------------------------------------------------------------------------
+Reason  : User provided refs/ultraman-ref.png and requested pixel-block ASCII art
+          using full-block characters ('█') colored directly from the reference
+          photo, proportioned cleanly for the right-hand space beside Hero and
+          Contacts.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/ultraman-head.svg
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/contact-linkedin.svg
+  [MODIFY] assets/contact-email.svg
+  [MODIFY] assets/contact-instagram.svg
+  [MODIFY] README.md
+  [MODIFY] history/changes.log
+Details :
+  - Flood-fill removed the light-grey outer background from refs/ultraman-ref.png
+    and sampled the cropped Ultraman Tiga head into a 37x35 55-color pixel-block
+    grid preserving the vivid cyan forehead crystal (#00E8F0/#10B0BC), gold side
+    fins, pale-yellow eyes, and 3D metallic silver shading.
+  - Embedded the quantized palette & grid directly into scripts/generate_svgs.py
+    so GitHub Actions runs with zero extra dependencies; rendered with Unicode
+    full-block '█' characters centered per line plus a subtle breathing glow on
+    the cyan forehead crystal.
+  - Refined top-row proportions: Hero Card (75%, 636x178) + 3 Contact Cards
+    (23.5% / 29% / 21%) on the left, paired cleanly with Ultraman Head (23%,
+    196x240) on the right; bumped README.md cache-buster to ?v=7.
+================================================================================
+
+================================================================================
+[2027-01-01 17:58:00 +07:00] CHG-016 — Cel-shaded vector/cartoon style pixel-block Ultraman Tiga ASCII art
+--------------------------------------------------------------------------------
+Reason  : User requested shifting the pixel-block Ultraman ASCII art away from
+          realistic dark photographic shading into a cleaner, flat vector /
+          cartoon cel-shaded style while keeping the pixel-block silhouette.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/ultraman-head.svg
+  [MODIFY] README.md
+  [MODIFY] history/changes.log
+Details :
+  - Replaced the 55-color photo-shaded grid with a crisp, 100% symmetrical
+    10-color flat cel-shaded vector/cartoon palette (bright silver highlight,
+    clean flat silver, cool cel-shadow grooves, dark mouth recess, vivid cyan
+    crystal, gold temple/cheek fins, and 2-tone luminous yellow eyes).
+  - Kept Unicode full-block ('█') pixel rendering and subtle breathing cyan
+    glow on the forehead crystal (reduced SVG size from ~21.8 KB to ~12 KB).
+  - Bumped README.md asset cache-buster query string from ?v=7 to ?v=8.
+================================================================================
