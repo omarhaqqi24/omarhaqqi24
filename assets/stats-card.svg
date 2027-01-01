@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="235" viewBox="0 0 850 235" role="img" aria-label="GitHub Analytics for omarhaqqi24">
+
+  <defs>
+    <linearGradient id="stats-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070812"/>
+      <stop offset="50%" stop-color="#0B0E1D"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+
+    <linearGradient id="stats-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.095"/>
+      <stop offset="45%" stop-color="#1E2442" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#0C1020" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="stats-glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#9D4EDD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <linearGradient id="stats-neon-text" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E97"/>
+      <stop offset="55%" stop-color="#C77DFF"/>
+      <stop offset="100%" stop-color="#00F5FF"/>
+    </linearGradient>
+
+    <linearGradient id="stats-bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F"/>
+      <stop offset="55%" stop-color="#9D4EDD"/>
+      <stop offset="100%" stop-color="#00F5FF"/>
+    </linearGradient>
+
+    <linearGradient id="stats-top-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="75%" stop-color="#00F5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <radialGradient id="stats-orb-magenta" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#9D4EDD" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF007F" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <radialGradient id="stats-orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <radialGradient id="stats-orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <pattern id="stats-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+
+    <filter id="stats-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="850" height="235" rx="18" fill="url(#stats-bg)"/>
+  <rect width="850" height="235" rx="18" fill="url(#stats-grid)"/>
+
+  <circle cx="150" cy="40" r="145" fill="url(#stats-orb-magenta)"/>
+  <circle cx="710" cy="195" r="155" fill="url(#stats-orb-cyan)"/>
+
+  <rect x="1" y="1" width="848" height="233" rx="17" fill="none" stroke="url(#stats-glass-border)" stroke-opacity="0.4" stroke-width="1"/>
+
+  <!-- Main Glass Panel -->
+  <rect x="20" y="18" width="810" height="199" rx="14" fill="url(#stats-glass-fill)" stroke="url(#stats-glass-border)" stroke-width="1.1"/>
+  <line x1="48" y1="19" x2="802" y2="19" stroke="url(#stats-top-sheen)" stroke-width="1"/>
+
+  <!-- Left Header -->
+  <text x="38" y="45" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">// LIVE GITHUB ANALYTICS</text>
+
+  <!-- Vertical Divider -->
+  <line x1="406" y1="36" x2="406" y2="199" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Right Header -->
+  <text x="432" y="45" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">// TOP CODING LANGUAGES</text>
+  <text x="802" y="45" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AUTO-SYNC 2027-01-01 UTC</text>
+
+  
+    <g transform="translate(38, 62)">
+      <rect width="166" height="68" rx="11" fill="#0B1120" fill-opacity="0.65" stroke="#FF007F" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="19" fill="#FF007F" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" letter-spacing="0.8">CONTRIBUTIONS</text>
+      <text x="14" y="45" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">142</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10">Last 12 months</text>
+    </g>
+    <g transform="translate(218, 62)">
+      <rect width="166" height="68" rx="11" fill="#0B1120" fill-opacity="0.65" stroke="#00F5FF" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="19" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" letter-spacing="0.8">ACTIVE DAYS</text>
+      <text x="14" y="45" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">73</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10">Commit streak days</text>
+    </g>
+    <g transform="translate(38, 140)">
+      <rect width="166" height="68" rx="11" fill="#0B1120" fill-opacity="0.65" stroke="#9D4EDD" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="19" fill="#9D4EDD" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" letter-spacing="0.8">PUBLIC REPOS</text>
+      <text x="14" y="45" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">13</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10">Open-source projects</text>
+    </g>
+    <g transform="translate(218, 140)">
+      <rect width="166" height="68" rx="11" fill="#0B1120" fill-opacity="0.65" stroke="#FF2E97" stroke-opacity="0.45" stroke-width="1"/>
+      <text x="14" y="19" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" letter-spacing="0.8">FOLLOWERS</text>
+      <text x="14" y="45" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">7</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="10">GitHub community</text>
+    </g>
+  
+    <g>
+      <text x="432" y="72" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
+      <text x="802" y="72" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">77.6%</text>
+      <rect x="432" y="79" width="370" height="8" rx="4" fill="#1E293B" fill-opacity="0.8"/>
+      <rect x="432" y="79" width="287.1" height="8" rx="4" fill="#00F5FF"/>
+    </g>
+    <g>
+      <text x="432" y="101" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TypeScript</text>
+      <text x="802" y="101" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">9.0%</text>
+      <rect x="432" y="108" width="370" height="8" rx="4" fill="#1E293B" fill-opacity="0.8"/>
+      <rect x="432" y="108" width="33.3" height="8" rx="4" fill="#FF007F"/>
+    </g>
+    <g>
+      <text x="432" y="130" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
+      <text x="802" y="130" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">4.0%</text>
+      <rect x="432" y="137" width="370" height="8" rx="4" fill="#1E293B" fill-opacity="0.8"/>
+      <rect x="432" y="137" width="14.8" height="8" rx="4" fill="#B366FF"/>
+    </g>
+    <g>
+      <text x="432" y="159" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
+      <text x="802" y="159" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.9%</text>
+      <rect x="432" y="166" width="370" height="8" rx="4" fill="#1E293B" fill-opacity="0.8"/>
+      <rect x="432" y="166" width="14.4" height="8" rx="4" fill="#00D4FF"/>
+    </g>
+    <g>
+      <text x="432" y="188" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Blade</text>
+      <text x="802" y="188" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">2.4%</text>
+      <rect x="432" y="195" width="370" height="8" rx="4" fill="#1E293B" fill-opacity="0.8"/>
+      <rect x="432" y="195" width="8.9" height="8" rx="4" fill="#FF2E97"/>
+    </g>
+</svg>

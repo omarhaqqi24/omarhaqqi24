@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="250" viewBox="0 0 850 250" role="img" aria-label="Muhammad Omar Haqqi - Cybersecurity and Network Engineering">
+
+  <defs>
+    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070812"/>
+      <stop offset="50%" stop-color="#0B0E1D"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+
+    <linearGradient id="hero-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.095"/>
+      <stop offset="45%" stop-color="#1E2442" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#0C1020" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="hero-glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#9D4EDD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <linearGradient id="hero-neon-text" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E97"/>
+      <stop offset="55%" stop-color="#C77DFF"/>
+      <stop offset="100%" stop-color="#00F5FF"/>
+    </linearGradient>
+
+    <linearGradient id="hero-bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F"/>
+      <stop offset="55%" stop-color="#9D4EDD"/>
+      <stop offset="100%" stop-color="#00F5FF"/>
+    </linearGradient>
+
+    <linearGradient id="hero-top-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="75%" stop-color="#00F5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <radialGradient id="hero-orb-magenta" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#9D4EDD" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF007F" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <radialGradient id="hero-orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <radialGradient id="hero-orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <pattern id="hero-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+
+    <filter id="hero-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(14px, -10px); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-14px, 10px); }
+    }
+    .dot-pulse { animation: pulse 2.2s ease-in-out infinite; transform-origin: 645px 68px; }
+    .orb-1 { animation: floatSlow 9s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 11s ease-in-out infinite; }
+  </style>
+
+  <!-- Deep Dark Canvas -->
+  <rect width="850" height="250" rx="18" fill="url(#hero-bg)"/>
+  <rect width="850" height="250" rx="18" fill="url(#hero-grid)"/>
+
+  <!-- Ambient Synthwave Neon Orbs -->
+  <circle class="orb-1" cx="140" cy="60" r="150" fill="url(#hero-orb-magenta)"/>
+  <circle class="orb-2" cx="720" cy="195" r="165" fill="url(#hero-orb-cyan)"/>
+  <circle cx="440" cy="125" r="130" fill="url(#hero-orb-violet)"/>
+
+  <!-- Outer subtle frame -->
+  <rect x="1" y="1" width="848" height="248" rx="17" fill="none" stroke="url(#hero-glass-border)" stroke-opacity="0.45" stroke-width="1"/>
+
+  <!-- Main Glassmorphic Card -->
+  <rect x="28" y="26" width="794" height="198" rx="16" fill="url(#hero-glass-fill)" stroke="url(#hero-glass-border)" stroke-width="1.2"/>
+  <line x1="60" y1="27" x2="790" y2="27" stroke="url(#hero-top-sheen)" stroke-width="1.2"/>
+
+  <!-- Top Left Terminal Dots -->
+  <circle cx="54" cy="52" r="5" fill="#FF007F" fill-opacity="0.85"/>
+  <circle cx="72" cy="52" r="5" fill="#9D4EDD" fill-opacity="0.85"/>
+  <circle cx="90" cy="52" r="5" fill="#00F5FF" fill-opacity="0.85"/>
+  <text x="112" y="56" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">omarhaqqi24@Lab-ICN:~$</text>
+
+  <!-- Live Status Glass Pill -->
+  <rect x="630" y="54" width="166" height="28" rx="14" fill="#0B1120" fill-opacity="0.7" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
+  <circle class="dot-pulse" cx="645" cy="68" r="4.5" fill="#00F5FF" filter="url(#hero-glow)"/>
+  <text x="658" y="72" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">OPEN TO COLLAB</text>
+
+  <!-- Main Heading -->
+  <text x="54" y="118" fill="url(#hero-neon-text)" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">Muhammad Omar Haqqi</text>
+
+  <!-- Subtitle -->
+  <text x="54" y="150" fill="#E2E8F0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="500">
+    Cybersecurity Researcher  •  eBPF Kernel Security  •  Network Engineering
+  </text>
+
+  <!-- Neon Accent Divider -->
+  <rect x="54" y="168" width="210" height="2.5" rx="1.25" fill="url(#hero-bar-grad)"/>
+
+  <!-- Bottom Meta Row -->
+  <text x="54" y="198" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+    <tspan fill="#FF2E97">@omarhaqqi24</tspan>  |  <tspan fill="#00F5FF">@Lab-ICN</tspan>  |  Malang, East Java, ID
+  </text>
+</svg>
