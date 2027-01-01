@@ -178,8 +178,8 @@
         const res = await fetch(`./README.md?t=${ts}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         let html = await res.text();
-        // Bust cache on local SVG assets so regenerated SVGs always show immediately
-        html = html.replace(/src="(\.\/assets\/[^"]+)"/g, `src="$1?t=${ts}"`);
+        // Bust cache on local SVG assets (replacing any existing ?v=... query)
+        html = html.replace(/src="(\.\/assets\/[^"?]+)(?:\?[^"]*)?"/g, `src="$1?t=${ts}"`);
         container.innerHTML = html;
       } catch (err) {
         container.innerHTML = `<p style="color:#f85149;">Failed to load README.md (${err.message}). Make sure you open this page via a local HTTP server (e.g., <code>python3 -m http.server 8000</code>).</p>`;

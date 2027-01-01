@@ -258,3 +258,19 @@ Details :
   - Synced real live data: 14 public repos, 7 followers, 145 contributions in
     the last year, 70 active days, and 370 real daily calendar cells.
 ================================================================================
+
+================================================================================
+[2027-01-01 16:01:00 +07:00] CHG-010 — Add ?v=4 cache-busting query string to SVG references
+--------------------------------------------------------------------------------
+Reason  : GitHub Camo CDN continued serving cached v1 SVGs for previously pushed
+          filenames even after hard refresh.
+Files   :
+  [MODIFY] README.md
+  [MODIFY] index.html
+  [MODIFY] history/changes.log
+Details :
+  - Appended ?v=4 query parameter to all 15 ./assets/*.svg references in
+    README.md to force GitHub Camo CDN to fetch the latest SVGs immediately.
+  - Updated index.html local cache-buster regex to cleanly replace existing
+    query strings with ?t=<timestamp>.
+================================================================================
