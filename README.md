@@ -1,11 +1,11 @@
 <!-- TOP HERO + CONTACTS (LEFT) & PIXEL-BLOCK ULTRAMAN HEAD ASCII ART (RIGHT) -->
 <div align="left">
-  <img align="right" src="./assets/ultraman-head.svg?v=8" alt="Ultraman Head Pixel-Block ASCII Art" width="23%" />
-  <img src="./assets/hero-banner.svg?v=8" alt="Muhammad Omar Haqqi — Cybersecurity, eBPF & Network Engineering" width="75%" />
+  <img align="right" src="./assets/ultraman-head.svg?v=8" alt="Ultraman Head Pixel-Block ASCII Art" width="22%" />
+  <img src="./assets/hero-banner.svg?v=8" alt="Muhammad Omar Haqqi — Cybersecurity, eBPF & Network Engineering" width="72%" />
   <br />
-  <a href="https://www.linkedin.com/in/muhammadomarhaqqi/" target="_blank"><img src="./assets/contact-linkedin.svg?v=8" alt="LinkedIn — muhammadomarhaqqi" width="23.5%" /></a>
-  <a href="mailto:muhammadomarhaqqi@gmail.com"><img src="./assets/contact-email.svg?v=8" alt="Email — muhammadomarhaqqi@gmail.com" width="29%" /></a>
-  <a href="https://instagram.com/m.omar.haqqi" target="_blank"><img src="./assets/contact-instagram.svg?v=8" alt="Instagram — @m.omar.haqqi" width="21%" /></a>
+  <a href="https://www.linkedin.com/in/muhammadomarhaqqi/" target="_blank"><img src="./assets/contact-linkedin.svg?v=8" alt="LinkedIn — muhammadomarhaqqi" width="22.5%" /></a>
+  <a href="mailto:muhammadomarhaqqi@gmail.com"><img src="./assets/contact-email.svg?v=8" alt="Email — muhammadomarhaqqi@gmail.com" width="27.5%" /></a>
+  <a href="https://instagram.com/m.omar.haqqi" target="_blank"><img src="./assets/contact-instagram.svg?v=8" alt="Instagram — @m.omar.haqqi" width="20.2%" /></a>
 </div>
 
 <br clear="both" />

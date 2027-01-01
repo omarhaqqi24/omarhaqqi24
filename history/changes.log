@@ -459,3 +459,21 @@ Details :
     glow on the forehead crystal (reduced SVG size from ~21.8 KB to ~12 KB).
   - Bumped README.md asset cache-buster query string from ?v=7 to ?v=8.
 ================================================================================
+
+================================================================================
+[2027-01-01 18:06:00 +07:00] CHG-017 — Fix GitHub float wrap bug on top Hero + Ultraman two-column row
+--------------------------------------------------------------------------------
+Reason  : On GitHub, Primer CSS applies box-sizing: content-box and
+          padding-left: 20px to img[align="right"], causing 23% + 20px + 75% to
+          exceed 100% and push hero-banner.svg below ultraman-head.svg.
+Files   :
+  [MODIFY] README.md
+  [MODIFY] index.html
+  [MODIFY] history/changes.log
+Details :
+  - Adjusted README.md top-row widths to 22% (Ultraman right) + 72% (Hero left)
+    and 22.5% / 27.5% / 20.2% (Contact cards) so total width stays safely under
+    100% even with GitHub's 20px content-box float padding.
+  - Updated index.html .markdown-body img rules to mirror GitHub's exact
+    box-sizing: content-box and padding-left: 20px on img[align="right"].
+================================================================================
