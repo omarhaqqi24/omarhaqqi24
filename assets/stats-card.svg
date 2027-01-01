@@ -54,7 +54,7 @@
 
   <g transform="translate(4, 62)">
     <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">CONTRIBUTIONS</text>
-    <text x="0" y="30" fill="#00F5FF" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">148</text>
+    <text x="0" y="30" fill="#00F5FF" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">228</text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">Last 12 months</text>
   </g>
   <g transform="translate(206, 62)">
@@ -73,34 +73,34 @@
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">GitHub network</text>
   </g>
   <g>
-    <text x="432" y="62" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
-    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">40.1%</text>
+    <text x="432" y="62" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
+    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">76.6%</text>
     <rect x="432" y="69" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="69" width="166.0" height="4.5" rx="2.25" fill="#FF2E97"/>
+    <rect x="432" y="69" width="317.1" height="4.5" rx="2.25" fill="#FF2E97"/>
   </g>
   <g>
-    <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
-    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">24.9%</text>
+    <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TypeScript</text>
+    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">8.9%</text>
     <rect x="432" y="96" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="96" width="103.1" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="96" width="36.8" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="116" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
-    <text x="846" y="116" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">23.7%</text>
+    <text x="432" y="116" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
+    <text x="846" y="116" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">4.0%</text>
     <rect x="432" y="123" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="123" width="98.1" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="123" width="16.6" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="143" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">HTML</text>
-    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">5.7%</text>
+    <text x="432" y="143" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
+    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.8%</text>
     <rect x="432" y="150" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="150" width="23.6" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="150" width="15.7" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
   <g>
-    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
-    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.3%</text>
+    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
+    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.0%</text>
     <rect x="432" y="177" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="177" width="13.7" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="177" width="12.4" height="4.5" rx="2.25" fill="#00F5FF"/>
   </g>
 
   <!-- Subtle Bottom Section Divider -->
