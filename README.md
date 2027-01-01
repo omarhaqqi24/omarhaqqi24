@@ -1,7 +1,7 @@
 <!-- TOP HERO + CONTACTS (LEFT) & PIXEL-BLOCK ULTRAMAN HEAD ASCII ART (RIGHT) -->
 <div align="left">
   <img align="right" src="./assets/ultraman-head.svg?v=8" alt="Ultraman Head Pixel-Block ASCII Art" width="22%" />
-  <img src="./assets/hero-banner.svg?v=8" alt="Muhammad Omar Haqqi — Cybersecurity, eBPF & Network Engineering" width="72%" />
+  <img src="./assets/hero-banner.svg?v=8" alt="Muhammad Omar Haqqi — Cybersecurity, eBPF & Network Engineering" width="74%" />
   <br />
   <a href="https://www.linkedin.com/in/muhammadomarhaqqi/" target="_blank"><img src="./assets/contact-linkedin.svg?v=8" alt="LinkedIn — muhammadomarhaqqi" width="22.5%" /></a>
   <a href="mailto:muhammadomarhaqqi@gmail.com"><img src="./assets/contact-email.svg?v=8" alt="Email — muhammadomarhaqqi@gmail.com" width="27.5%" /></a>
