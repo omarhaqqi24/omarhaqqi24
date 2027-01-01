@@ -1,36 +1,32 @@
 <div align="center">
 
-<!-- HERO BANNER -->
+<!-- HERO GLASSMORPHIC CARD -->
 <img src="./assets/hero-banner.svg" alt="Muhammad Omar Haqqi — Cybersecurity, eBPF & Network Engineering" width="100%" />
 
-<br />
-
-<!-- SOCIAL & CONTACT BADGES -->
+<!-- CLICKABLE GLASSMORPHIC CONTACT CARDS WITH OFFICIAL SOCIAL ICONS -->
 <p align="center">
   <a href="https://www.linkedin.com/in/muhammadomarhaqqi/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-muhammadomarhaqqi-0B0E1D?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=0891B2" alt="LinkedIn" />
+    <img src="./assets/contact-linkedin.svg" alt="LinkedIn — muhammadomarhaqqi" width="32.5%" />
   </a>
   <a href="mailto:muhammadomarhaqqi@gmail.com">
-    <img src="https://img.shields.io/badge/Email-muhammadomarhaqqi%40gmail.com-0B0E1D?style=for-the-badge&logo=gmail&logoColor=FFFFFF&labelColor=9D4EDD" alt="Email" />
+    <img src="./assets/contact-email.svg" alt="Email — muhammadomarhaqqi@gmail.com" width="32.5%" />
   </a>
   <a href="https://instagram.com/m.omar.haqqi" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-%40m.omar.haqqi-0B0E1D?style=for-the-badge&logo=instagram&logoColor=FFFFFF&labelColor=FF007F" alt="Instagram" />
+    <img src="./assets/contact-instagram.svg" alt="Instagram — @m.omar.haqqi" width="32.5%" />
   </a>
 </p>
 
-<!-- ABOUT & FOCUS AREAS -->
+<!-- ABOUT & FOCUS SECTION -->
 <img src="./assets/about-card.svg" alt="About Muhammad Omar Haqqi" width="100%" />
 
 <br />
 
-<!-- TECH STACK & SECURITY ARSENAL -->
+<!-- TECH STACK & ARSENAL DIAGRAM -->
 <img src="./assets/tech-stack.svg" alt="Tech Stack & Security Arsenal" width="100%" />
 
 <br />
 
-<!-- FEATURED PROJECTS (CLICKABLE 2x3 GLASSMORPHIC GRID) -->
-<h3>✦ Featured Projects ✦</h3>
-
+<!-- FEATURED PROJECTS (CLICKABLE 2x3 GRID) -->
 <p align="center">
   <a href="https://github.com/omarhaqqi24/ebpf-https-uprobe">
     <img src="./assets/project-1.svg" alt="ebpf-https-uprobe" width="49%" />
@@ -60,12 +56,17 @@
 
 <br />
 
-<!-- LIVE GITHUB ANALYTICS (AUTO-UPDATED VIA GITHUB ACTIONS) -->
+<!-- LIVE GITHUB ANALYTICS SECTION -->
 <img src="./assets/stats-card.svg" alt="Live GitHub Analytics" width="100%" />
 
 <br />
 
-<!-- SYNTHWAVE FOOTER -->
-<img src="./assets/footer-wave.svg" alt="Synthwave Footer" width="100%" />
+<!-- CONTRIBUTIONS IN THE LAST YEAR (SYNTHWAVE GRADIENT HEATMAP) -->
+<img src="./assets/contributions-graph.svg" alt="Contributions in the Last Year" width="100%" />
+
+<br />
+
+<!-- FOOTER -->
+<img src="./assets/footer-wave.svg" alt="Profile Footer" width="100%" />
 
 </div>

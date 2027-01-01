@@ -1,182 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="225" viewBox="0 0 850 225" role="img" aria-label="Tech Stack and Security Arsenal">
-
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="260" viewBox="0 0 850 260" role="img" aria-label="Tech Stack and Security Arsenal Diagram">
   <defs>
-    <linearGradient id="stack-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070812"/>
-      <stop offset="50%" stop-color="#0B0E1D"/>
-      <stop offset="100%" stop-color="#0D1117"/>
-    </linearGradient>
-
-    <linearGradient id="stack-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.095"/>
-      <stop offset="45%" stop-color="#1E2442" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#0C1020" stop-opacity="0.72"/>
-    </linearGradient>
-
-    <linearGradient id="stack-glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#9D4EDD" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.65"/>
-    </linearGradient>
-
-    <linearGradient id="stack-neon-text" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF2E97"/>
+    <linearGradient id="stack-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F"/>
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
-
-    <linearGradient id="stack-bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#9D4EDD"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
-    </linearGradient>
-
-    <linearGradient id="stack-top-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="75%" stop-color="#00F5FF" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-    </linearGradient>
-
-    <radialGradient id="stack-orb-magenta" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.58"/>
-      <stop offset="55%" stop-color="#9D4EDD" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FF007F" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <radialGradient id="stack-orb-cyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.52"/>
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <radialGradient id="stack-orb-violet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <pattern id="stack-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
-    </pattern>
-
-    <filter id="stack-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
+  <style>
+    .interactive-section { transition: opacity 0.2s ease; }
+    .interactive-section:hover .neon-bar { filter: brightness(1.3); }
+  </style>
+  <rect class="neon-bar" x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#stack-neon-line)"/>
 
-  <rect width="850" height="225" rx="18" fill="url(#stack-bg)"/>
-  <rect width="850" height="225" rx="18" fill="url(#stack-grid)"/>
+  <text x="4" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TECH STACK &amp; SECURITY ARSENAL</text>
+  <text x="846" y="34" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SYSTEMS ARCHITECTURE MAP</text>
 
-  <circle cx="760" cy="180" r="150" fill="url(#stack-orb-magenta)"/>
-  <circle cx="110" cy="40" r="140" fill="url(#stack-orb-cyan)"/>
+  <line x1="254" y1="74" x2="294" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <polygon points="294,70.5 300,74 294,77.5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <line x1="550" y1="74" x2="590" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <polygon points="590,70.5 596,74 590,77.5" fill="#FFFFFF" fill-opacity="0.45"/>
+  <g transform="translate(4, 56)">
+    <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#FF2E97" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#FF2E97"/>
+    <text x="28" y="22" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.8">01 // SECURITY &amp; KERNEL</text>
+  </g>
+  <line x1="22" y1="92" x2="22" y2="220" stroke="#FF2E97" stroke-opacity="0.35" stroke-width="1.2"/>
+  <line x1="22" y1="122" x2="40" y2="122" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="40" cy="122" r="2.2" fill="#FF2E97"/>
+  <text x="50" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">CORE SYSTEMS</text>
+  <text x="50" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">C  ·  Go  ·  eBPF</text>
+  <line x1="22" y1="171" x2="40" y2="171" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="40" cy="171" r="2.2" fill="#FF2E97"/>
+  <text x="50" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">HARDENING</text>
+  <text x="50" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">AppArmor  ·  Linux</text>
+  <line x1="22" y1="220" x2="40" y2="220" stroke="#FF2E97" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="40" cy="220" r="2.2" fill="#FF2E97"/>
+  <text x="50" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">AUDIT TOOLS</text>
+  <text x="50" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Burp Suite  ·  Wireshark</text>
+  <g transform="translate(300, 56)">
+    <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#C77DFF" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#C77DFF"/>
+    <text x="28" y="22" fill="#C77DFF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.8">02 // BACKEND &amp; WEB</text>
+  </g>
+  <line x1="318" y1="92" x2="318" y2="220" stroke="#C77DFF" stroke-opacity="0.35" stroke-width="1.2"/>
+  <line x1="318" y1="122" x2="336" y2="122" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="336" cy="122" r="2.2" fill="#C77DFF"/>
+  <text x="346" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">LANGUAGES</text>
+  <text x="346" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">Python  ·  TypeScript</text>
+  <line x1="318" y1="171" x2="336" y2="171" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="336" cy="171" r="2.2" fill="#C77DFF"/>
+  <text x="346" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">SERVER SIDE</text>
+  <text x="346" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">PHP  ·  Laravel</text>
+  <line x1="318" y1="220" x2="336" y2="220" stroke="#C77DFF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="336" cy="220" r="2.2" fill="#C77DFF"/>
+  <text x="346" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">APIS</text>
+  <text x="346" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Flask  ·  REST API</text>
+  <g transform="translate(596, 56)">
+    <rect x="0" y="0" width="250" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="#00F5FF" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="#00F5FF"/>
+    <text x="28" y="22" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.8">03 // INFRA &amp; NETWORK</text>
+  </g>
+  <line x1="614" y1="92" x2="614" y2="220" stroke="#00F5FF" stroke-opacity="0.35" stroke-width="1.2"/>
+  <line x1="614" y1="122" x2="632" y2="122" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="632" cy="122" r="2.2" fill="#00F5FF"/>
+  <text x="642" y="118" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">5G &amp; CLOUD</text>
+  <text x="642" y="134" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">Open5GS  ·  K3s</text>
+  <line x1="614" y1="171" x2="632" y2="171" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="632" cy="171" r="2.2" fill="#00F5FF"/>
+  <text x="642" y="167" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">CONTAINERS</text>
+  <text x="642" y="183" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Docker  ·  Nginx</text>
+  <line x1="614" y1="220" x2="632" y2="220" stroke="#00F5FF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="632" cy="220" r="2.2" fill="#00F5FF"/>
+  <text x="642" y="216" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="0.7">OPERATIONS</text>
+  <text x="642" y="232" fill="#CBD5E1" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="500">Shell  ·  Git</text>
 
-  <rect x="1" y="1" width="848" height="223" rx="17" fill="none" stroke="url(#stack-glass-border)" stroke-opacity="0.4" stroke-width="1"/>
-
-  <!-- Glass Container -->
-  <rect x="22" y="20" width="806" height="185" rx="14" fill="url(#stack-glass-fill)" stroke="url(#stack-glass-border)" stroke-width="1.1"/>
-  <line x1="48" y1="21" x2="802" y2="21" stroke="url(#stack-top-sheen)" stroke-width="1"/>
-
-  <text x="44" y="42" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">TECH STACK &amp; SECURITY ARSENAL</text>
-  <line x1="44" y1="49" x2="806" y2="49" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-
-  <text x="44" y="64" fill="#FF007F" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">SYSTEMS &amp; SECURITY</text>
-    <g transform="translate(230.0, 47.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">C</text>
-    </g>
-    <g transform="translate(296.0, 47.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Go</text>
-    </g>
-    <g transform="translate(362.0, 47.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">eBPF</text>
-    </g>
-    <g transform="translate(428.0, 47.0)">
-      <rect width="83.2" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">AppArmor</text>
-    </g>
-    <g transform="translate(521.2, 47.0)">
-      <rect width="61.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Linux</text>
-    </g>
-    <g transform="translate(592.2, 47.0)">
-      <rect width="98.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Burp Suite</text>
-    </g>
-    <g transform="translate(700.2, 47.0)">
-      <rect width="90.6" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#FF007F" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#FF007F"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Wireshark</text>
-    </g><text x="44" y="118" fill="#9D4EDD" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">BACKEND &amp; WEB</text>
-    <g transform="translate(230.0, 101.0)">
-      <rect width="68.4" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Python</text>
-    </g>
-    <g transform="translate(308.4, 101.0)">
-      <rect width="98.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">TypeScript</text>
-    </g>
-    <g transform="translate(416.4, 101.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">PHP</text>
-    </g>
-    <g transform="translate(482.4, 101.0)">
-      <rect width="75.8" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Laravel</text>
-    </g>
-    <g transform="translate(568.2, 101.0)">
-      <rect width="61.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Flask</text>
-    </g>
-    <g transform="translate(639.2, 101.0)">
-      <rect width="83.2" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#9D4EDD" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#9D4EDD"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">REST API</text>
-    </g><text x="44" y="172" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.1">INFRA &amp; NETWORKING</text>
-    <g transform="translate(230.0, 155.0)">
-      <rect width="68.4" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Docker</text>
-    </g>
-    <g transform="translate(308.4, 155.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">K3s</text>
-    </g>
-    <g transform="translate(374.4, 155.0)">
-      <rect width="75.8" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Open5GS</text>
-    </g>
-    <g transform="translate(460.2, 155.0)">
-      <rect width="61.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Nginx</text>
-    </g>
-    <g transform="translate(531.2, 155.0)">
-      <rect width="61.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Shell</text>
-    </g>
-    <g transform="translate(602.2, 155.0)">
-      <rect width="56.0" height="26" rx="13" fill="#0F172A" fill-opacity="0.68" stroke="#00F5FF" stroke-opacity="0.55" stroke-width="1"/>
-      <circle cx="12" cy="13" r="3" fill="#00F5FF"/>
-      <text x="21" y="17" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">Git</text>
-    </g>
+  <!-- Subtle Bottom Section Divider -->
+  <line x1="0" y1="259" x2="850" y2="259" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
 </svg>

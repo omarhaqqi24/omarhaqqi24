@@ -1,114 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="215" viewBox="0 0 850 215" role="img" aria-label="About Muhammad Omar Haqqi">
-
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="185" viewBox="0 0 850 185" role="img" aria-label="About Muhammad Omar Haqqi">
   <defs>
-    <linearGradient id="about-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070812"/>
-      <stop offset="50%" stop-color="#0B0E1D"/>
-      <stop offset="100%" stop-color="#0D1117"/>
-    </linearGradient>
-
-    <linearGradient id="about-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.095"/>
-      <stop offset="45%" stop-color="#1E2442" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#0C1020" stop-opacity="0.72"/>
-    </linearGradient>
-
-    <linearGradient id="about-glass-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#9D4EDD" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.65"/>
-    </linearGradient>
-
-    <linearGradient id="about-neon-text" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF2E97"/>
+    <linearGradient id="about-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF007F"/>
       <stop offset="55%" stop-color="#C77DFF"/>
       <stop offset="100%" stop-color="#00F5FF"/>
     </linearGradient>
-
-    <linearGradient id="about-bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#9D4EDD"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
-    </linearGradient>
-
-    <linearGradient id="about-top-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="75%" stop-color="#00F5FF" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-    </linearGradient>
-
-    <radialGradient id="about-orb-magenta" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FF007F" stop-opacity="0.58"/>
-      <stop offset="55%" stop-color="#9D4EDD" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FF007F" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <radialGradient id="about-orb-cyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.52"/>
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <radialGradient id="about-orb-violet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#9D4EDD" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#9D4EDD" stop-opacity="0.0"/>
-    </radialGradient>
-
-    <pattern id="about-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
-    </pattern>
-
-    <filter id="about-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
+  <style>
+    .interactive-section { transition: opacity 0.2s ease; }
+    .interactive-section:hover .neon-bar { filter: brightness(1.3); }
+  </style>
+  <g class="interactive-section">
+    <!-- Left Section: FOCUS & RESEARCH -->
+  <rect class="neon-bar" x="4.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
+    <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-  <rect width="850" height="215" rx="18" fill="url(#about-bg)"/>
-  <rect width="850" height="215" rx="18" fill="url(#about-grid)"/>
+    <g font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+      <text x="4" y="66">
+        <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
+      </text>
+      <text x="4" y="96">
+        <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
+      </text>
+      <text x="4" y="126">
+        <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+      </text>
+      <text x="4" y="156">
+        <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
+      </text>
+    </g>
 
-  <!-- Ambient Orbs -->
-  <circle cx="90" cy="180" r="130" fill="url(#about-orb-magenta)"/>
-  <circle cx="770" cy="40" r="140" fill="url(#about-orb-cyan)"/>
+    <!-- Subtle Vertical Hairline -->
+    <line x1="518" y1="22" x2="518" y2="165" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
-  <rect x="1" y="1" width="848" height="213" rx="17" fill="none" stroke="url(#about-glass-border)" stroke-opacity="0.4" stroke-width="1"/>
+    <!-- Right Section: $ cat profile.json -->
+  <rect class="neon-bar" x="542.0" y="6.0" width="72" height="1.5" rx="0.75" fill="url(#about-neon-line)"/>
+    <text x="542" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
 
-  <!-- Left Glass Panel: Focus & Research -->
-  <rect x="22" y="20" width="470" height="175" rx="14" fill="url(#about-glass-fill)" stroke="url(#about-glass-border)" stroke-width="1.1"/>
-  <line x1="42" y1="21" x2="472" y2="21" stroke="url(#about-top-sheen)" stroke-width="1"/>
-
-  <text x="42" y="50" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">// FOCUS &amp; RESEARCH</text>
-
-  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#E2E8F0">
-    <circle cx="48" cy="78" r="3.5" fill="#00F5FF"/>
-    <text x="62" y="82"><tspan font-weight="700" fill="#F8FAFC">eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers</text>
-
-    <circle cx="48" cy="108" r="3.5" fill="#FF007F"/>
-    <text x="62" y="112"><tspan font-weight="700" fill="#F8FAFC">Offensive &amp; Defensive Sec</tspan> — CVE research, AppArmor &amp; CTF labs</text>
-
-    <circle cx="48" cy="138" r="3.5" fill="#9D4EDD"/>
-    <text x="62" y="142"><tspan font-weight="700" fill="#F8FAFC">Network Engineering</tspan> — 5G Core testbeds (Open5GS) at @Lab-ICN</text>
-
-    <circle cx="48" cy="168" r="3.5" fill="#00F5FF"/>
-    <text x="62" y="172"><tspan font-weight="700" fill="#F8FAFC">Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker</text>
+    <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2">
+      <text x="542" y="64" fill="#64748B">{</text>
+      <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
+      <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
+      <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
+      <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
+      <text x="542" y="172" fill="#64748B">}</text>
+    </g>
   </g>
 
-  <!-- Right Glass Panel: Terminal Profile -->
-  <rect x="510" y="20" width="318" height="175" rx="14" fill="url(#about-glass-fill)" stroke="url(#about-glass-border)" stroke-width="1.1"/>
-  <line x1="530" y1="21" x2="808" y2="21" stroke="url(#about-top-sheen)" stroke-width="1"/>
-
-  <text x="530" y="50" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">$ cat profile.json</text>
-
-  <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
-    <text x="530" y="78" fill="#94A3B8">{</text>
-    <text x="544" y="99"><tspan fill="#FF2E97">"role"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#94A3B8">,</tspan></text>
-    <text x="544" y="120"><tspan fill="#FF2E97">"lab"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#00F5FF">"@Lab-ICN"</tspan><tspan fill="#94A3B8">,</tspan></text>
-    <text x="544" y="141"><tspan fill="#FF2E97">"base"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#E2E8F0">"Malang, Indonesia"</tspan><tspan fill="#94A3B8">,</tspan></text>
-    <text x="544" y="162"><tspan fill="#FF2E97">"stack"</tspan><tspan fill="#94A3B8">: </tspan><tspan fill="#C77DFF">["C", "Go", "Python"]</tspan></text>
-    <text x="530" y="182" fill="#94A3B8">}</text>
-  </g>
+  <!-- Subtle Bottom Section Divider -->
+  <line x1="0" y1="184" x2="850" y2="184" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
 </svg>

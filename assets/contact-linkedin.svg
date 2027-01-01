@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="54" viewBox="0 0 276 54" role="img" aria-label="LinkedIn: muhammadomarhaqqi">
+  <defs>
+    <clipPath id="contact-linkedin-clip">
+      <rect x="5" y="5" width="266" height="44" rx="11" ry="11"/>
+    </clipPath>
+
+    <linearGradient id="contact-linkedin-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.085"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <radialGradient id="contact-linkedin-mono-sheen" cx="18%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <linearGradient id="contact-linkedin-top-spec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="contact-linkedin-white-glow" x="-6%" y="-18%" width="112%" height="136%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#contact-linkedin-clip)">
+    <rect x="5" y="5" width="266" height="44" fill="url(#contact-linkedin-glass-fill)"/>
+    <rect x="5" y="5" width="266" height="44" fill="url(#contact-linkedin-mono-sheen)"/>
+    <line x1="20" y1="6" x2="256" y2="6" stroke="url(#contact-linkedin-top-spec)" stroke-width="1"/>
+    
+      <g transform="translate(20, 17) scale(0.85)" fill="#00F5FF">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+      </g>
+    <text x="48" y="24" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">LINKEDIN</text>
+    <text x="48" y="39" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500">muhammadomarhaqqi</text>
+    <text x="258" y="31" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">↗</text>
+  </g>
+
+  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.8" filter="url(#contact-linkedin-white-glow)"/>
+  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.50" stroke-width="1"/>
+</svg>

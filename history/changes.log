@@ -1,0 +1,260 @@
+================================================================================
+[2027-01-01 14:46:00 +07:00] CHG-001 — Initialize PLANS directory and implementation plan
+--------------------------------------------------------------------------------
+Reason  : Document finalized profile architecture and design decisions before
+          making code changes (Synthwave Magenta + Cyber Cyan theme, Option A
+          self-hosted SVG stats + GitHub Actions, English content, full contacts).
+Files   :
+  [NEW]    PLANS/README.md
+  [NEW]    PLANS/01-glassmorphic-profile-plan.md
+Details :
+  - Created PLANS/ directory to store versioned planning documents.
+  - Documented GitHub profile exploration findings for @omarhaqqi24.
+  - Defined proposed SVG generator, README layout, and GitHub Actions workflow.
+================================================================================
+
+================================================================================
+[2027-01-01 14:51:00 +07:00] CHG-002 — Initial v1 Glassmorphic Dark Neon Profile build
+--------------------------------------------------------------------------------
+Reason  : Implement approved plan from PLANS/01-glassmorphic-profile-plan.md.
+Files   :
+  [NEW]    scripts/generate_svgs.py
+  [NEW]    assets/hero-banner.svg
+  [NEW]    assets/about-card.svg
+  [NEW]    assets/tech-stack.svg
+  [NEW]    assets/project-1.svg
+  [NEW]    assets/project-2.svg
+  [NEW]    assets/project-3.svg
+  [NEW]    assets/project-4.svg
+  [NEW]    assets/project-5.svg
+  [NEW]    assets/project-6.svg
+  [NEW]    assets/stats-card.svg
+  [NEW]    assets/footer-wave.svg
+  [MODIFY] README.md
+  [NEW]    .github/workflows/update-profile.yml
+  [MODIFY] PLANS/README.md
+Details :
+  - Built zero-dependency Python 3 SVG generator with GitHub API fetching and
+    verified fallback data.
+  - Generated 11 glassmorphic dark-mode SVGs with Synthwave Magenta & Cyber Cyan
+    ambient orbs and animations.
+  - Replaced default GitHub README.md with centered layout, contact badges,
+    clickable 2x3 featured projects grid, and live analytics section.
+  - Added daily GitHub Actions workflow (00:00 UTC + workflow_dispatch) to
+    auto-update assets/.
+  - Fixed stats-card.svg metric tile subtitle positioning and LinkedIn badge
+    formatting; validated all 11 SVGs (XML), README references, and YAML syntax.
+  - Updated PLANS/README.md plan status from Pending Review to Completed.
+================================================================================
+
+================================================================================
+[2027-01-01 15:01:00 +07:00] CHG-003 — v2 Monochrome Glass + Neon Border & 90-deg corner fix
+--------------------------------------------------------------------------------
+Reason  : User feedback: v1 looked too cluttered ("AI slop"), requested pure
+          monochrome light gradients inside cards, neon strictly on card borders,
+          and fix for 90-degree fill bleed on top-right / bottom-left corners.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] README.md
+Details :
+  - Removed all neon ambient glow orbs, traffic-light dots, pulsing animations,
+    and synthwave footer waves.
+  - Switched card surfaces and typography to dark smoked-glass monochrome.
+  - Restricted Synthwave Magenta neon (#FF007F) strictly to rounded card borders.
+  - Added strict <clipPath> matching border rx/ry on every SVG to eliminate all
+    90-degree corner fill bleed.
+  - Updated README.md badges and headings to clean monochrome styling.
+================================================================================
+
+================================================================================
+[2027-01-01 15:05:00 +07:00] CHG-004 — Add local GitHub Profile README preview (index.html)
+--------------------------------------------------------------------------------
+Reason  : User requested a local index.html preview so visual revisions can be
+          inspected on localhost without pushing every small tweak to GitHub.
+Files   :
+  [NEW]    index.html
+Details :
+  - Created index.html replicating GitHub's .markdown-body profile container
+    (896px max-width, #0d1117 background, #30363d border).
+  - Dynamically fetches README.md with cache-busting timestamps on ./assets/*.svg.
+  - Added quick theme switcher (GitHub Dark, Dark Dimmed, GitHub Light) and
+    manual Reload Assets button.
+================================================================================
+
+================================================================================
+[2027-01-01 15:14:00 +07:00] CHG-005 — v3 Complete overhaul to cardless colorful Synthwave layout + history logging
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Add history/ directory with README.md and change log tracing all
+             repository changes going forward.
+          2) Overhaul visual design to be completely cardless (no card boxes),
+             with a vibrant Synthwave neon horizontal top bar per section,
+             subtle thin horizontal bottom divider between sections, and
+             colorful (non-monochrome) typography throughout.
+Files   :
+  [NEW]    history/README.md
+  [NEW]    history/changes.log
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] README.md
+Details :
+  - Removed all card containers, rounded box borders, and opaque card fills;
+    all SVGs now render on a fully transparent canvas directly over GitHub.
+  - Added Synthwave neon gradient top horizontal line (#FF007F -> #9D4EDD ->
+    #00F5FF) with subtle glow to anchor each section.
+  - Added subtle 1px horizontal bottom divider (rgba(255,255,255,0.10)) to
+    cleanly separate consecutive sections.
+  - Redesigned all typography, JSON profile fields, tech stack items, project
+    titles/tags, metric labels, and language bars with vibrant non-monochrome
+    Synthwave colors.
+  - Updated README.md badges to colorful flat-square Synthwave accents and
+    removed redundant Featured Projects heading.
+  - Established history/ directory with README.md and full retrospective log.
+================================================================================
+
+================================================================================
+[2027-01-01 15:22:00 +07:00] CHG-006 — Uniform thin neon section bars, per-column headers & disciplined color palette
+--------------------------------------------------------------------------------
+Reason  : User feedback on v3:
+          1) Top neon section lines were too thick and too long — requested
+             uniform thin/short lines across all sections.
+          2) Rows with 2 side-by-side sections (FOCUS & RESEARCH / profile.json,
+             and LIVE GITHUB ANALYTICS / TOP CODING LANGUAGES) should each have
+             their own individual neon top bar instead of one full-width line.
+          3) Text was overly colorful — requested 1 primary palette color per
+             section with clean neutral text and selective highlight color only
+             for key items.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] history/changes.log
+Details :
+  - Standardized all section top neon bars to a crisp, uniform 72x1.5px bar
+    (removed heavy blur filter).
+  - Split top neon bars in 2-column rows so about-card.svg and stats-card.svg
+    each render 2 independent 72x1.5px bars (one above each column section).
+  - Constrained typography to 1 primary Synthwave palette accent per section
+    (#FF2E97, #00F5FF, or #C77DFF) paired with neutral slate/white body text
+    and selective secondary highlights (e.g. @Lab-ICN, signature stack tools,
+    top metric, #1 language, lead project tag).
+  - Verified XML validity and exact neon bar count across all 11 SVGs.
+================================================================================
+
+================================================================================
+[2027-01-01 15:37:00 +07:00] CHG-007 — Glassmorphic white-glow Hero+Contacts card & 3-division Tech Stack diagram
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Wrap the top section (name through contacts) inside a full-width
+             rounded glassmorphic card with a thin monochrome gradient fill and
+             a subtly glowing white border.
+          2) Replace the monotonous text list in TECH STACK & SECURITY ARSENAL
+             with a structured diagram per division (Security, Backend, Infra).
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] README.md
+  [MODIFY] history/changes.log
+Details :
+  - Rebuilt hero-banner.svg as a full-width rounded (rx=16) glassmorphic card
+    with thin translucent monochrome gradient fill, strict <clipPath> (zero
+    corner bleed), soft glowing white border, and integrated contact row
+    (LinkedIn, Email, Instagram).
+  - Replaced bulky Shields.io contact badges in README.md with a discreet
+    single-line clickable contact row directly beneath the hero card.
+  - Rebuilt tech-stack.svg as a 3-column connected architecture diagram
+    (01 // SECURITY & KERNEL -> 02 // BACKEND & WEB -> 03 // INFRA & NETWORK)
+    with dashed flow arrows and vertical branch spines per division.
+  - Verified XML validity and structural assertions across all 11 SVGs.
+================================================================================
+
+================================================================================
+[2027-01-01 15:47:00 +07:00] CHG-008 — Social icon contact cards, hover interactions & Synthwave contributions heatmap
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Use proper social media icons for contacts and fix the bug where
+             contact links were outside the card while contact text was inside.
+          2) Add interactive hover effects to each section.
+          3) Add a GitHub-style "Contributions in the Last Year" section right
+             before the footer using a Synthwave palette gradient (not plain
+             green) with brightness scaling by daily commit count.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [NEW]    assets/contact-linkedin.svg
+  [NEW]    assets/contact-email.svg
+  [NEW]    assets/contact-instagram.svg
+  [NEW]    assets/contributions-graph.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] README.md
+  [MODIFY] index.html
+  [MODIFY] history/changes.log
+Details :
+  - Removed duplicate unclickable contact text from hero-banner.svg and created
+    3 clickable glassmorphic contact cards (contact-linkedin.svg,
+    contact-email.svg, contact-instagram.svg) with official vector icons, thin
+    monochrome glass fill, and matching glowing white borders.
+  - Added interactive hover transitions (lift + subtle glow/brightness boost)
+    to all sections and clickable cards in index.html, plus hover CSS rules in
+    SVGs.
+  - Added 53-week contributions-graph.svg right before footer-wave.svg parsing
+    real daily GitHub contribution data (with deterministic offline fallback),
+    colored across the Synthwave gradient (#FF007F -> #C77DFF -> #00F5FF) with
+    opacity/brightness scaling by commit intensity (levels 0-4) and peak glow.
+  - Validated all 15 SVGs (XML), README references, and contact/heatmap markup.
+================================================================================
+
+================================================================================
+[2027-01-01 15:53:00 +07:00] CHG-009 — Live GitHub sync for stats and 370-day contribution calendar
+--------------------------------------------------------------------------------
+Reason  : User noticed local preview contribution heatmap differed from real
+          GitHub calendar (caused by offline fallback data during previous run).
+Files   :
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] history/changes.log
+Details :
+  - Executed scripts/generate_svgs.py with live GitHub network access.
+  - Synced real live data: 14 public repos, 7 followers, 145 contributions in
+    the last year, 70 active days, and 370 real daily calendar cells.
+================================================================================

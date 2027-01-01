@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="54" viewBox="0 0 276 54" role="img" aria-label="Email: muhammadomarhaqqi@gmail.com">
+  <defs>
+    <clipPath id="contact-email-clip">
+      <rect x="5" y="5" width="266" height="44" rx="11" ry="11"/>
+    </clipPath>
+
+    <linearGradient id="contact-email-glass-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.085"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <radialGradient id="contact-email-mono-sheen" cx="18%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.015"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+
+    <linearGradient id="contact-email-top-spec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <filter id="contact-email-white-glow" x="-6%" y="-18%" width="112%" height="136%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#contact-email-clip)">
+    <rect x="5" y="5" width="266" height="44" fill="url(#contact-email-glass-fill)"/>
+    <rect x="5" y="5" width="266" height="44" fill="url(#contact-email-mono-sheen)"/>
+    <line x1="20" y1="6" x2="256" y2="6" stroke="url(#contact-email-top-spec)" stroke-width="1"/>
+    
+      <g transform="translate(20, 17) scale(0.85)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </g>
+    <text x="48" y="24" fill="#C77DFF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">EMAIL</text>
+    <text x="48" y="39" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500">muhammadomarhaqqi@gmail.com</text>
+    <text x="258" y="31" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">↗</text>
+  </g>
+
+  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.8" filter="url(#contact-email-white-glow)"/>
+  <rect x="5" y="5" width="266" height="44" rx="11" ry="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.50" stroke-width="1"/>
+</svg>

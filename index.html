@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>omarhaqqi24 / README.md — Local GitHub Preview</title>
+  <style>
+    :root {
+      --bg-canvas: #0d1117;
+      --bg-card: #0d1117;
+      --border-default: #30363d;
+      --fg-default: #e6edf3;
+      --fg-muted: #8b949e;
+      --btn-bg: #21262d;
+      --btn-hover: #30363d;
+    }
+
+    [data-theme="dimmed"] {
+      --bg-canvas: #22272e;
+      --bg-card: #22272e;
+      --border-default: #444c56;
+      --fg-default: #adbac7;
+      --fg-muted: #768390;
+      --btn-bg: #373e47;
+      --btn-hover: #444c56;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #ffffff;
+      --bg-card: #ffffff;
+      --border-default: #d0d7de;
+      --fg-default: #1f2328;
+      --fg-muted: #656d76;
+      --btn-bg: #f6f8fa;
+      --btn-hover: #eaeef2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background-color: var(--bg-canvas);
+      color: var(--fg-default);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 896px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--btn-bg);
+      color: var(--fg-default);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    /* GitHub Profile README Box Replica */
+    .gh-profile-box {
+      width: 100%;
+      max-width: 896px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .gh-box-header {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--fg-muted);
+      margin-bottom: 16px;
+    }
+
+    .gh-box-header strong {
+      color: var(--fg-default);
+      font-weight: 600;
+    }
+
+    .markdown-body {
+      font-size: 16px;
+      word-wrap: break-word;
+    }
+
+    .markdown-body h3 {
+      margin-top: 24px;
+      margin-bottom: 16px;
+      font-size: 1.25em;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--fg-default);
+    }
+
+    .markdown-body p {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .markdown-body img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+      border-radius: 10px;
+      transition: transform 0.22s ease, filter 0.22s ease, background-color 0.22s ease;
+    }
+
+    .markdown-body img:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12) drop-shadow(0 6px 18px rgba(255, 0, 127, 0.14));
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .markdown-body a {
+      text-decoration: none;
+    }
+
+    .markdown-body a:hover img {
+      transform: translateY(-3px) scale(1.008);
+      filter: brightness(1.18) drop-shadow(0 8px 22px rgba(0, 245, 255, 0.18));
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Local GitHub Profile Preview</span>
+    <div class="toolbar-actions">
+      <button onclick="setTheme('dark')">GitHub Dark</button>
+      <button onclick="setTheme('dimmed')">Dark Dimmed</button>
+      <button onclick="setTheme('light')">GitHub Light</button>
+      <button onclick="loadReadme()">Reload Assets</button>
+    </div>
+  </div>
+
+  <main class="gh-profile-box">
+    <div class="gh-box-header">
+      omarhaqqi24 / <strong>README</strong>.md
+    </div>
+    <article id="readme-content" class="markdown-body">
+      Loading README.md...
+    </article>
+  </main>
+
+  <script>
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+
+    async function loadReadme() {
+      const container = document.getElementById("readme-content");
+      const ts = Date.now();
+      try {
+        const res = await fetch(`./README.md?t=${ts}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        let html = await res.text();
+        // Bust cache on local SVG assets so regenerated SVGs always show immediately
+        html = html.replace(/src="(\.\/assets\/[^"]+)"/g, `src="$1?t=${ts}"`);
+        container.innerHTML = html;
+      } catch (err) {
+        container.innerHTML = `<p style="color:#f85149;">Failed to load README.md (${err.message}). Make sure you open this page via a local HTTP server (e.g., <code>python3 -m http.server 8000</code>).</p>`;
+      }
+    }
+
+    loadReadme();
+  </script>
+</body>
+</html>
