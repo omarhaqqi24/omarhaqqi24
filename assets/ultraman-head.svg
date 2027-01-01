@@ -9,7 +9,6 @@
     </filter>
   </defs>
 
-  <!-- Pixel-Block Ultraman Head Layer (sampled from refs/ultraman-ref.png) -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1">
     <text x="98.0" y="8.00" text-anchor="middle" xml:space="preserve">                                     </text>
     <text x="98.0" y="14.65" text-anchor="middle" xml:space="preserve">                  <tspan fill="#F8FAFC">█</tspan>                  </text>
@@ -48,7 +47,6 @@
     <text x="98.0" y="234.10" text-anchor="middle" xml:space="preserve">              <tspan fill="#8E9AB2">█████████</tspan>              </text>
   </g>
 
-  <!-- Subtle Breathing Cyan Glow on Forehead Crystal -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1" filter="url(#ultraman-crystal-glow)">
     <animate attributeName="opacity" values="0.72;1;0.72" dur="3.0s" repeatCount="indefinite"/>
     <text x="98.0" y="101.10" text-anchor="middle" xml:space="preserve">                  <tspan fill="#00F5FF">█</tspan>                  </text>

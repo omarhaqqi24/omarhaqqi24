@@ -477,3 +477,122 @@ Details :
   - Updated index.html .markdown-body img rules to mirror GitHub's exact
     box-sizing: content-box and padding-left: 20px on img[align="right"].
 ================================================================================
+
+================================================================================
+[2027-01-01 18:35:00 +07:00] CHG-018 — Electric Blue-Violet Neon + Grayscale palette & looping counter animation
+--------------------------------------------------------------------------------
+Reason  : User requested:
+          1) Simplify the color theme to a monochrome Electric Blue-Violet Neon
+             ramp paired with clean white/grayscale, using varied intensities
+             for highlights while keeping repeated elements visually consistent.
+          2) Animate the Live GitHub Analytics numbers to count up from 0 to
+             each stat, hold for 10 seconds, count down to 0, hold for 2
+             seconds, and loop indefinitely.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/hero-banner.svg
+  [MODIFY] assets/contact-linkedin.svg
+  [MODIFY] assets/contact-email.svg
+  [MODIFY] assets/contact-instagram.svg
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] README.md
+  [MODIFY] history/changes.log
+Details :
+  - Replaced all pink/magenta colors with a cohesive Electric Blue-Violet Neon
+    ramp (#4F46E5, #6366F1, #818CF8, #60A5FA, #A5B4FC, #38BDF8) + crisp
+    white/grayscale (#F8FAFC, #E2E8F0, #CBD5E1, #94A3B8, #64748B).
+  - Standardized colors across repeated UI elements (all section headers,
+    all 3 contact icons/labels, all 3 Tech Stack divisions, all 6 project cards,
+    and all section top neon bars).
+  - Updated contributions-graph.svg heatmap to a monochrome blue-violet
+    intensity scale (#4F46E5 -> #6366F1 -> #60A5FA -> #93C5FD).
+  - Implemented pure SVG SMIL discrete-frame animated counters in stats-card.svg
+    (count-up 1.6s -> hold 10.0s -> count-down 1.2s -> hold 2.0s at 0, looping
+    every 14.8s, 100% GitHub-compatible).
+  - Kept Ultraman Tiga's authentic colors in ultraman-head.svg untouched.
+  - Bumped README.md asset cache-buster query string from ?v=8 to ?v=9.
+================================================================================
+
+================================================================================
+[2027-01-01 18:45:00 +07:00] CHG-019 — Match contact card SVG viewBox widths to 22.5% / 27.5% / 23%
+--------------------------------------------------------------------------------
+Reason  : User adjusted README.md contact widths to 22.5% / 27.5% / 23% to align
+          flush with the 74% Hero card above, causing contact-instagram.svg
+          (previously 182x54) to scale taller than LinkedIn and Email.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/contact-email.svg
+  [MODIFY] assets/contact-instagram.svg
+  [MODIFY] history/changes.log
+Details :
+  - Updated contact card viewBox widths to 202x54 (LinkedIn), 247x54 (Email),
+    and 207x54 (Instagram) so all three match the exact 22.5 : 27.5 : 23.0
+    width ratio and render at identical pixel height and font scale.
+================================================================================
+
+================================================================================
+[2027-01-01 18:51:00 +07:00] CHG-020 — Remove non-hierarchical first-item highlights & shorten zero-hold to 1s
+--------------------------------------------------------------------------------
+Reason  : User feedback:
+          1) Do not highlight the first item differently unless it represents
+             an actual hierarchy, ranking, or order.
+          2) Shorten the hold duration at 0 in Live GitHub Analytics from 2s to
+             1s.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] history/changes.log
+Details :
+  - Unified non-ranked peer items: all project tags (#94A3B8), all 3 Tech Stack
+    branch rows per division (#E2E8F0, weight 600), all 4 Live GitHub Analytics
+    metric values (#F8FAFC), and all 4 profile.json values (#E2E8F0).
+  - Preserved intensity hierarchy only where meaningful: Top Coding Languages
+    ranked bars (#1 -> #5) and Contributions Heatmap commit intensity levels.
+  - Reduced Live GitHub Analytics counter zero-hold from 2.0s to 1.0s (total
+    loop duration 13.8s: count-up 1.6s -> hold 10.0s -> count-down 1.2s ->
+    hold at 0 for 1.0s); verified zero overlap across 500 sampled points.
+================================================================================
+
+================================================================================
+[2027-01-01 18:56:00 +07:00] CHG-021 — Change section top-bar shimmer highlight to bright electric blue
+--------------------------------------------------------------------------------
+Reason  : User requested changing the horizontal section top-bar shimmer
+          highlight from pure white to bright blue so it blends more naturally
+          with the electric blue-violet neon bar.
+Files   :
+  [MODIFY] scripts/generate_svgs.py
+  [MODIFY] assets/about-card.svg
+  [MODIFY] assets/tech-stack.svg
+  [MODIFY] assets/project-1.svg
+  [MODIFY] assets/project-2.svg
+  [MODIFY] assets/project-3.svg
+  [MODIFY] assets/project-4.svg
+  [MODIFY] assets/project-5.svg
+  [MODIFY] assets/project-6.svg
+  [MODIFY] assets/stats-card.svg
+  [MODIFY] assets/contributions-graph.svg
+  [MODIFY] assets/footer-wave.svg
+  [MODIFY] history/changes.log
+Details :
+  - Updated section_defs() shimmer linearGradient to bright electric blue
+    (#38BDF8 -> #BAE6FD -> #38BDF8) with glow filter intact across all section
+    SVGs.
+================================================================================

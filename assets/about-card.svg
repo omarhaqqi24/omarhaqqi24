@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="185" viewBox="0 0 850 185" role="img" aria-label="About Muhammad Omar Haqqi">
   <defs>
     <linearGradient id="about-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#C77DFF"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="52%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
 
-    <!-- Pure white shimmer highlight -->
+    <!-- Bright electric blue shimmer highlight blending with the blue-violet bar -->
     <linearGradient id="about-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.0"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="1.0"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
     </linearGradient>
 
     <filter id="about-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
@@ -35,20 +35,20 @@
       <animate attributeName="x" from="-22.0" to="80.0" dur="2.6s" begin="0s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
+  <text x="4" y="34" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-  <g font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#CBD5E1">
+  <g font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94A3B8">
     <text x="4" y="66">
-      <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
+      <tspan fill="#60A5FA" font-weight="600">▸</tspan> <tspan fill="#F8FAFC" font-weight="600">eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
     </text>
     <text x="4" y="96">
-      <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
+      <tspan fill="#60A5FA" font-weight="600">▸</tspan> <tspan fill="#F8FAFC" font-weight="600">Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
     </text>
     <text x="4" y="126">
-      <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+      <tspan fill="#60A5FA" font-weight="600">▸</tspan> <tspan fill="#F8FAFC" font-weight="600">Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#60A5FA" font-weight="600">@Lab-ICN</tspan>
     </text>
     <text x="4" y="156">
-      <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
+      <tspan fill="#60A5FA" font-weight="600">▸</tspan> <tspan fill="#F8FAFC" font-weight="600">Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
     </text>
   </g>
 
@@ -64,14 +64,14 @@
       <animate attributeName="x" from="516.0" to="618.0" dur="2.6s" begin="0.9s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="542" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+  <text x="542" y="34" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
 
   <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2">
     <text x="542" y="64" fill="#64748B">{</text>
-    <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
+    <text x="558" y="86"><tspan fill="#A5B4FC">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="108"><tspan fill="#A5B4FC">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="130"><tspan fill="#A5B4FC">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
+    <text x="558" y="152"><tspan fill="#A5B4FC">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">["C", "Go", "Python"]</tspan></text>
     <text x="542" y="172" fill="#64748B">}</text>
   </g>
 

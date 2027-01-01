@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-Synthwave Profile SVG Generator for @omarhaqqi24.
+Electric Blue-Violet Neon + Grayscale Profile SVG Generator for @omarhaqqi24.
+- Palette: Monochrome Electric Blue-Violet Neon ramp (#4F46E5, #6366F1, #818CF8, #60A5FA,
+  #A5B4FC, #38BDF8) paired with clean neutral white/grayscale (#F8FAFC, #E2E8F0, #94A3B8,
+  #64748B). Repeated structural elements share consistent colors for visual unity.
 - Supports GitHub GraphQL API with PROFILE_STATS_TOKEN (PAT secret) to include private
   repository contributions alongside public stats, with automatic fallback to public API.
-- Top Row (Left 69%): Compact glassmorphic Hero Card + 3 clickable Contact Cards with official
-  LinkedIn, Email, and Instagram icons and animated glowing white border shimmers.
-- Top Row (Right 29%): Front-facing colored Ultraman Head ASCII Art (crest to chin) in classic
-  Ultraman metallic silver, luminous golden-yellow eyes, and crimson red side accents.
-- Content Sections: Cardless layout with thin 72x1px Synthwave neon top bars featuring a pure
-  white glowing left-to-right shimmer animation and subtle 1px bottom dividers.
+- Top Row (Left 72%): Glassmorphic Hero Card + 3 clickable Contact Cards with white glowing
+  border shimmers and consistent electric blue-violet icons.
+- Top Row (Right 22%): Cel-shaded vector pixel-block Ultraman Tiga head (authentic colors).
+- Content Sections: Cardless layout with thin 72x1px blue-violet neon top bars featuring
+  a pure white glowing left-to-right shimmer and subtle 1px bottom dividers.
 - Tech Stack: 3-division connected architecture diagram with animated glowing pulse nodes.
-- Contributions Graph: 53-week GitHub contribution heatmap in Synthwave gradient.
+- Live GitHub Analytics: Pure SMIL animated stat counters (count-up 0 -> N in 1.6s, hold 10s,
+  count-down N -> 0 in 1.2s, hold 2s at 0, infinite loop — 100% GitHub-compatible).
+- Contributions Graph: 53-week GitHub heatmap in electric blue-violet intensity ramp.
 Zero third-party dependencies (Python 3 standard library only).
 """
 
@@ -27,6 +31,20 @@ ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 
 EXCLUDED_LANGUAGES = {"TeX", "Roff", "Batchfile", "Hack"}
 
+# Simplified Palette: Electric Blue-Violet Neon Ramp + Clean Grayscale
+NEON_DEEP = "#4F46E5"     # Deep indigo-violet (gradient start / level 1)
+NEON_CORE = "#6366F1"     # Core electric blue-violet (dividers, borders, bars)
+NEON_LIGHT = "#818CF8"    # Section headers, repeated titles, labels
+NEON_BLUE = "#60A5FA"     # Bright electric neon blue (key highlights & hero metrics)
+NEON_ICE = "#38BDF8"      # Electric neon sky-blue (top bar tip & peak highlight)
+NEON_PALE = "#A5B4FC"     # Soft periwinkle-violet (secondary accents & tags)
+
+WHITE = "#F8FAFC"
+GRAY_LIGHT = "#E2E8F0"
+GRAY_BODY = "#CBD5E1"
+GRAY_MUTED = "#94A3B8"
+GRAY_DIM = "#64748B"
+
 GRAPHQL_LEVEL_MAP = {
     "NONE": 0,
     "FIRST_QUARTILE": 1,
@@ -38,7 +56,7 @@ GRAPHQL_LEVEL_MAP = {
 FALLBACK_STATS = {
     "public_repos": 14,
     "followers": 7,
-    "contributions": 147,
+    "contributions": 148,
     "active_days": 70,
     "languages": [
         ("C", 77.6),
@@ -226,39 +244,22 @@ def fetch_github_stats() -> dict:
     return stats
 
 
-def lerp_hex(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> str:
-    t = max(0.0, min(1.0, t))
-    r = int(round(c1[0] + (c2[0] - c1[0]) * t))
-    g = int(round(c1[1] + (c2[1] - c1[1]) * t))
-    b = int(round(c1[2] + (c2[2] - c1[2]) * t))
-    return f"#{r:02X}{g:02X}{b:02X}"
-
-
-def synthwave_color_at(t: float) -> str:
-    magenta = (255, 0, 127)
-    violet = (199, 125, 255)
-    cyan = (0, 245, 255)
-    if t <= 0.5:
-        return lerp_hex(magenta, violet, t * 2.0)
-    return lerp_hex(violet, cyan, (t - 0.5) * 2.0)
-
-
 def section_defs(prefix: str, extra_defs: str = "") -> str:
-    """Thin Synthwave neon bar gradient + pure white glowing shimmer highlight."""
+    """Thin Electric Blue-Violet neon bar gradient + pure white glowing shimmer highlight."""
     return f"""  <defs>
     <linearGradient id="{prefix}-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#C77DFF"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
+      <stop offset="0%" stop-color="{NEON_DEEP}"/>
+      <stop offset="52%" stop-color="{NEON_LIGHT}"/>
+      <stop offset="100%" stop-color="{NEON_ICE}"/>
     </linearGradient>
 
-    <!-- Pure white shimmer highlight -->
+    <!-- Bright electric blue shimmer highlight blending with the blue-violet bar -->
     <linearGradient id="{prefix}-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.0"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="1.0"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
     </linearGradient>
 
     <filter id="{prefix}-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
@@ -273,7 +274,7 @@ def section_defs(prefix: str, extra_defs: str = "") -> str:
 
 
 def top_neon_bar(prefix: str, bar_id: str, x: float = 4, y: float = 6, delay: str = "0s") -> str:
-    """Thin 72x1px Synthwave neon bar with a pure white glowing left-to-right highlight sweep."""
+    """Thin 72x1px Electric Blue-Violet neon bar with pure white glowing left-to-right sweep."""
     clip_id = f"{prefix}-bar-clip-{bar_id}"
     return f"""  <clipPath id="{clip_id}">
     <rect x="{x - 2:.1f}" y="{max(0.0, y - 6):.1f}" width="{BAR_WIDTH + 4}" height="{BAR_HEIGHT + 12:.1f}"/>
@@ -339,7 +340,7 @@ def glass_card_defs(prefix: str, pad: int, cw: int, ch: int, rx: int, shimmer_du
 
 
 def build_hero_banner() -> str:
-    """Left-column (75% width) glassmorphic hero card sized to pair seamlessly with Ultraman Tiga ASCII Art on the right."""
+    """Left-column glassmorphic hero card using monochrome grayscale + electric blue-violet highlights."""
     w, h, pad, rx = 636, 178, 6, 16
     cw, ch = w - pad * 2, h - pad * 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Muhammad Omar Haqqi - Cybersecurity and Network Engineering">
@@ -351,22 +352,22 @@ def build_hero_banner() -> str:
     <line x1="{pad + rx + 6}" y1="{pad + 1}" x2="{w - pad - rx - 6}" y2="{pad + 1}" stroke="url(#hero-top-spec)" stroke-width="1"/>
 
     <text x="30" y="38" font-family="{FONT_MONO}" font-size="11.2">
-      <tspan fill="#FF2E97" font-weight="600">@omarhaqqi24</tspan>
-      <tspan fill="#64748B">  /  </tspan>
-      <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+      <tspan fill="{NEON_BLUE}" font-weight="600">@omarhaqqi24</tspan>
+      <tspan fill="{GRAY_DIM}">  /  </tspan>
+      <tspan fill="{NEON_PALE}" font-weight="600">@Lab-ICN</tspan>
     </text>
-    <text x="{w - 30}" y="38" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11">Malang, East Java, ID</text>
+    <text x="{w - 30}" y="38" text-anchor="end" fill="{GRAY_MUTED}" font-family="{FONT_MONO}" font-size="11">Malang, East Java, ID</text>
 
-    <text x="30" y="84" fill="#F8FAFC" font-family="{FONT_SANS}" font-size="33" font-weight="800" letter-spacing="-0.6">Muhammad Omar <tspan fill="#FF2E97">Haqqi</tspan></text>
+    <text x="30" y="84" fill="{WHITE}" font-family="{FONT_SANS}" font-size="33" font-weight="800" letter-spacing="-0.6">Muhammad <tspan fill="{NEON_LIGHT}">Omar</tspan> Haqqi</text>
 
-    <text x="30" y="111" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="#CBD5E1">
-      Computer Science Learner focused on <tspan fill="#00F5FF" font-weight="600">Cybersecurity</tspan>,
+    <text x="30" y="111" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="{GRAY_BODY}">
+      Computer Science Learner focused on <tspan fill="{NEON_BLUE}" font-weight="600">Cybersecurity</tspan>,
     </text>
-    <text x="30" y="131" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="#CBD5E1">
-      eBPF Kernel Security &amp; <tspan fill="#00F5FF" font-weight="600">Network Engineering</tspan>
+    <text x="30" y="131" font-family="{FONT_SANS}" font-size="14" font-weight="400" fill="{GRAY_BODY}">
+      eBPF Kernel Security &amp; <tspan fill="{NEON_BLUE}" font-weight="600">Network Engineering</tspan>
     </text>
 
-    <text x="30" y="156" fill="#94A3B8" font-family="{FONT_MONO}" font-size="10.6">
+    <text x="30" y="156" fill="{GRAY_MUTED}" font-family="{FONT_MONO}" font-size="10.6">
       eBPF WAF Pre-filtering  ·  Linux Access Control  ·  CVE Research  ·  5G Core
     </text>
   </g>
@@ -378,18 +379,19 @@ def build_hero_banner() -> str:
 """
 
 
+# Consistent electric blue-violet icons across all 3 contact cards
 SOCIAL_ICONS = {
-    "linkedin": """
-      <g transform="translate(13, 18) scale(0.75)" fill="#00F5FF">
+    "linkedin": f"""
+      <g transform="translate(13, 18) scale(0.75)" fill="{NEON_BLUE}">
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
       </g>""",
-    "email": """
-      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="#C77DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    "email": f"""
+      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="{NEON_BLUE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
       </g>""",
-    "instagram": """
-      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="#FF2E97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    "instagram": f"""
+      <g transform="translate(13, 18) scale(0.75)" fill="none" stroke="{NEON_BLUE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -397,8 +399,8 @@ SOCIAL_ICONS = {
 }
 
 
-def build_contact_card(key: str, label: str, handle: str, accent: str, w: int, shimmer_delay: str = "0s") -> str:
-    """Compact clickable glassmorphic contact card tailored to fit neatly under the 69% hero card."""
+def build_contact_card(key: str, label: str, handle: str, w: int, shimmer_delay: str = "0s") -> str:
+    """Consistent glassmorphic contact card with uniform electric blue-violet label & white handle."""
     h, pad, rx = 54, 4, 10
     cw, ch = w - pad * 2, h - pad * 2
     prefix = f"contact-{key}"
@@ -410,9 +412,9 @@ def build_contact_card(key: str, label: str, handle: str, accent: str, w: int, s
     <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" fill="url(#{prefix}-mono-sheen)"/>
     <line x1="{pad + rx + 4}" y1="{pad + 1}" x2="{w - pad - rx - 4}" y2="{pad + 1}" stroke="url(#{prefix}-top-spec)" stroke-width="1"/>
     {SOCIAL_ICONS[key]}
-    <text x="37" y="23" fill="{accent}" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="0.7">{escape(label.upper())}</text>
-    <text x="37" y="37.5" fill="#E2E8F0" font-family="{FONT_MONO}" font-size="9.2" font-weight="500">{escape(handle)}</text>
-    <text x="{w - 13}" y="30" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">↗</text>
+    <text x="37" y="23" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" letter-spacing="0.7">{escape(label.upper())}</text>
+    <text x="37" y="37.5" fill="{GRAY_LIGHT}" font-family="{FONT_MONO}" font-size="9.2" font-weight="500">{escape(handle)}</text>
+    <text x="{w - 13}" y="30" text-anchor="end" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5">↗</text>
   </g>
 
   <rect x="{pad}" y="{pad}" width="{cw}" height="{ch}" rx="{rx}" ry="{rx}" fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="1.6" filter="url(#{prefix}-white-glow)"/>
@@ -423,18 +425,18 @@ def build_contact_card(key: str, label: str, handle: str, accent: str, w: int, s
 
 
 # Clean 10-color cel-shaded vector/cartoon pixel-block palette & symmetrical 37x35 grid
-# inspired by refs/ultraman-ref.png (Ultraman Tiga head, crest to chin)
+# inspired by refs/ultraman-ref.png (Ultraman Tiga head, crest to chin — authentic colors kept)
 ULTRAMAN_PALETTE = {
-    "H": "#F8FAFC",  # Bright vector silver highlight
-    "S": "#D6DCE8",  # Clean flat cartoon silver
-    "D": "#8E9AB2",  # Flat cel-shaded silver groove / contour
-    "K": "#2F3747",  # Crisp cartoon dark line (mouth recess)
-    "C": "#00F5FF",  # Vivid cyan crystal center
-    "c": "#00B8D9",  # Cyan crystal bevel
-    "G": "#FFD60A",  # Vivid vector gold fins (temple & cheek)
-    "g": "#E09F00",  # Flat gold lower shade
-    "E": "#FFF580",  # Luminous cartoon yellow eyes (upper/center)
-    "e": "#E6CB3E",  # Flat yellow eye cel-shade (lower)
+    "H": "#F8FAFC",
+    "S": "#D6DCE8",
+    "D": "#8E9AB2",
+    "K": "#2F3747",
+    "C": "#00F5FF",
+    "c": "#00B8D9",
+    "G": "#FFD60A",
+    "g": "#E09F00",
+    "E": "#FFF580",
+    "e": "#E6CB3E",
 }
 
 ULTRAMAN_HALF_ROWS = [
@@ -479,13 +481,8 @@ ULTRAMAN_GRID = [row + row[:-1][::-1] for row in ULTRAMAN_HALF_ROWS]
 
 
 def build_ultraman_ascii() -> str:
-    """
-    Cel-shaded vector/cartoon pixel-block ASCII art (Unicode full-block '█') modeled on
-    refs/ultraman-ref.png (Ultraman Tiga head, crest to chin). Uses a clean 10-color flat
-    symmetrical palette with a subtle breathing glow on the cyan forehead crystal.
-    """
     w, h = 196, 240
-    block_char = "\u2588"  # Full block '█'
+    block_char = "\u2588"
     crystal_keys = {"C", "c"}
 
     def render_runs(row_chars: list[tuple[str, str]]) -> str:
@@ -556,12 +553,10 @@ def build_ultraman_ascii() -> str:
     </filter>
   </defs>
 
-  <!-- Pixel-Block Ultraman Head Layer (sampled from refs/ultraman-ref.png) -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1">
 {chr(10).join(base_lines)}
   </g>
 
-  <!-- Subtle Breathing Cyan Glow on Forehead Crystal -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.1" filter="url(#ultraman-crystal-glow)">
     <animate attributeName="opacity" values="0.72;1;0.72" dur="3.0s" repeatCount="indefinite"/>
 {chr(10).join(crystal_lines)}
@@ -571,26 +566,27 @@ def build_ultraman_ascii() -> str:
 
 
 def build_about_card() -> str:
+    """Consistent electric blue-violet headers + white/grayscale body text + selective neon highlights."""
     w, h = 850, 185
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="About Muhammad Omar Haqqi">
 {section_defs("about")}
 
   <!-- Left Section: FOCUS & RESEARCH -->
 {top_neon_bar("about", "left", x=4, y=6, delay="0s")}
-  <text x="4" y="34" fill="#FF2E97" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
+  <text x="4" y="34" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// FOCUS &amp; RESEARCH</text>
 
-  <g font-family="{FONT_SANS}" font-size="13.5" fill="#CBD5E1">
+  <g font-family="{FONT_SANS}" font-size="13.5" fill="{GRAY_MUTED}">
     <text x="4" y="66">
-      <tspan fill="#FF2E97" font-weight="600">▸ eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
+      <tspan fill="{NEON_BLUE}" font-weight="600">▸</tspan> <tspan fill="{WHITE}" font-weight="600">eBPF &amp; Kernel Security</tspan> — HTTPS WAF pre-filters &amp; HTTP parsers
     </text>
     <text x="4" y="96">
-      <tspan fill="#FF2E97" font-weight="600">▸ Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
+      <tspan fill="{NEON_BLUE}" font-weight="600">▸</tspan> <tspan fill="{WHITE}" font-weight="600">Offensive &amp; Defensive Sec</tspan> — CVE PoC research, AppArmor &amp; CTF labs
     </text>
     <text x="4" y="126">
-      <tspan fill="#FF2E97" font-weight="600">▸ Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="#00F5FF" font-weight="600">@Lab-ICN</tspan>
+      <tspan fill="{NEON_BLUE}" font-weight="600">▸</tspan> <tspan fill="{WHITE}" font-weight="600">Network Engineering</tspan> — Open5GS 5G Core testbeds at <tspan fill="{NEON_BLUE}" font-weight="600">@Lab-ICN</tspan>
     </text>
     <text x="4" y="156">
-      <tspan fill="#FF2E97" font-weight="600">▸ Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
+      <tspan fill="{NEON_BLUE}" font-weight="600">▸</tspan> <tspan fill="{WHITE}" font-weight="600">Systems &amp; Backend</tspan> — Go, C, Python, TypeScript &amp; Docker
     </text>
   </g>
 
@@ -598,15 +594,15 @@ def build_about_card() -> str:
 
   <!-- Right Section: $ cat profile.json -->
 {top_neon_bar("about", "right", x=542, y=6, delay="0.9s")}
-  <text x="542" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
+  <text x="542" y="34" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">$ cat profile.json</text>
 
   <g font-family="{FONT_MONO}" font-size="12.2">
-    <text x="542" y="64" fill="#64748B">{{</text>
-    <text x="558" y="86"><tspan fill="#00F5FF">"role"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"CS Learner &amp; SecEng"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="108"><tspan fill="#00F5FF">"lab"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"@Lab-ICN"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="130"><tspan fill="#00F5FF">"base"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#E2E8F0">"Malang, East Java"</tspan><tspan fill="#64748B">,</tspan></text>
-    <text x="558" y="152"><tspan fill="#00F5FF">"core"</tspan><tspan fill="#64748B">: </tspan><tspan fill="#FF2E97" font-weight="600">["C", "Go", "Python"]</tspan></text>
-    <text x="542" y="172" fill="#64748B">}}</text>
+    <text x="542" y="64" fill="{GRAY_DIM}">{{</text>
+    <text x="558" y="86"><tspan fill="{NEON_PALE}">"role"</tspan><tspan fill="{GRAY_DIM}">: </tspan><tspan fill="{GRAY_LIGHT}">"CS Learner &amp; SecEng"</tspan><tspan fill="{GRAY_DIM}">,</tspan></text>
+    <text x="558" y="108"><tspan fill="{NEON_PALE}">"lab"</tspan><tspan fill="{GRAY_DIM}">: </tspan><tspan fill="{GRAY_LIGHT}">"@Lab-ICN"</tspan><tspan fill="{GRAY_DIM}">,</tspan></text>
+    <text x="558" y="130"><tspan fill="{NEON_PALE}">"base"</tspan><tspan fill="{GRAY_DIM}">: </tspan><tspan fill="{GRAY_LIGHT}">"Malang, East Java"</tspan><tspan fill="{GRAY_DIM}">,</tspan></text>
+    <text x="558" y="152"><tspan fill="{NEON_PALE}">"core"</tspan><tspan fill="{GRAY_DIM}">: </tspan><tspan fill="{GRAY_LIGHT}">["C", "Go", "Python"]</tspan></text>
+    <text x="542" y="172" fill="{GRAY_DIM}">}}</text>
   </g>
 
 {bottom_subtle_divider(w, h)}
@@ -615,6 +611,10 @@ def build_about_card() -> str:
 
 
 def build_tech_stack() -> str:
+    """
+    3-division connected architecture diagram using consistent electric blue-violet neon accents
+    across all repeated structural nodes/spines/orbs and crisp white/grayscale labels.
+    """
     w, h = 850, 260
     extra_defs = """
     <filter id="stack-orb-glow" x="-120%" y="-120%" width="340%" height="340%">
@@ -630,7 +630,6 @@ def build_tech_stack() -> str:
             "x": 4,
             "code": "01",
             "title": "SECURITY & KERNEL",
-            "accent": "#FF2E97",
             "base_delay": 0.0,
             "branches": [
                 ("Core Systems", ["C", "Go", "eBPF"], True),
@@ -642,7 +641,6 @@ def build_tech_stack() -> str:
             "x": 300,
             "code": "02",
             "title": "BACKEND & WEB",
-            "accent": "#C77DFF",
             "base_delay": 0.8,
             "branches": [
                 ("Languages", ["Python", "TypeScript"], True),
@@ -654,7 +652,6 @@ def build_tech_stack() -> str:
             "x": 596,
             "code": "03",
             "title": "INFRA & NETWORK",
-            "accent": "#00F5FF",
             "base_delay": 1.6,
             "branches": [
                 ("5G & Cloud", ["Open5GS", "K3s"], True),
@@ -667,57 +664,55 @@ def build_tech_stack() -> str:
     col_w = 250
     diag_svg = []
 
-    for idx_c, (cx1, cx2, flow_col) in enumerate([(254, 300, "#FF2E97"), (550, 596, "#C77DFF")]):
+    for idx_c, (cx1, cx2) in enumerate([(254, 300), (550, 596)]):
         delay_c = f"{idx_c * 1.1:.1f}s"
         diag_svg.append(f"""  <line x1="{cx1}" y1="74" x2="{cx2 - 6}" y2="74" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
   <polygon points="{cx2 - 6},70.5 {cx2},74 {cx2 - 6},77.5" fill="#FFFFFF" fill-opacity="0.45"/>
-  <circle r="2.2" fill="{flow_col}" filter="url(#stack-orb-glow)">
+  <circle r="2.2" fill="{NEON_ICE}" filter="url(#stack-orb-glow)">
     <animateMotion dur="2.2s" begin="{delay_c}" repeatCount="indefinite" path="M {cx1},74 L {cx2 - 4},74"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="{delay_c}" repeatCount="indefinite"/>
   </circle>""")
 
     for div in divisions:
         dx = div["x"]
-        accent = div["accent"]
+        # Consistent electric blue-violet styling for all 3 repeated division headers & spines
         diag_svg.append(f"""  <!-- Division {div['code']}: {div['title']} -->
   <g transform="translate({dx}, 56)">
-    <rect x="0" y="0" width="{col_w}" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="{accent}" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="16" cy="18" r="3" fill="{accent}"/>
-    <text x="28" y="22" fill="{accent}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="0.8">{div['code']} // {escape(div['title'])}</text>
+    <rect x="0" y="0" width="{col_w}" height="36" rx="6" fill="#FFFFFF" fill-opacity="0.03" stroke="{NEON_CORE}" stroke-opacity="0.65" stroke-width="1"/>
+    <circle cx="16" cy="18" r="3" fill="{NEON_BLUE}"/>
+    <text x="28" y="22" fill="{WHITE}" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="0.8"><tspan fill="{NEON_LIGHT}">{div['code']} //</tspan> {escape(div['title'])}</text>
   </g>""")
 
         spine_x = dx + 18
         diag_svg.append(
-            f'  <line x1="{spine_x}" y1="92" x2="{spine_x}" y2="220" stroke="{accent}" stroke-opacity="0.35" stroke-width="1.2"/>'
+            f'  <line x1="{spine_x}" y1="92" x2="{spine_x}" y2="220" stroke="{NEON_LIGHT}" stroke-opacity="0.35" stroke-width="1.2"/>'
         )
 
         by = 122
         for b_idx, (group_label, items, is_primary) in enumerate(div["branches"]):
             tip_x = spine_x + 18
-            diag_svg.append(f"""  <line x1="{spine_x}" y1="{by}" x2="{tip_x}" y2="{by}" stroke="{accent}" stroke-opacity="0.4" stroke-width="1.2"/>
-  <circle cx="{tip_x}" cy="{by}" r="2.2" fill="{accent}"/>""")
+            diag_svg.append(f"""  <line x1="{spine_x}" y1="{by}" x2="{tip_x}" y2="{by}" stroke="{NEON_LIGHT}" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="{tip_x}" cy="{by}" r="2.2" fill="{NEON_BLUE}"/>""")
 
             dur = 2.0 + b_idx * 0.55
             begin = div["base_delay"] + b_idx * 0.75
             path_d = f"M {spine_x},92 L {spine_x},{by} L {tip_x},{by}"
-            diag_svg.append(f"""  <circle r="2.7" fill="{accent}" filter="url(#stack-orb-glow)">
+            diag_svg.append(f"""  <circle r="2.6" fill="{NEON_BLUE}" filter="url(#stack-orb-glow)">
     <animateMotion dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite" path="{path_d}"/>
     <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.86;1" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>
   </circle>""")
 
             items_text = "  ·  ".join(items)
-            item_color = "#F8FAFC" if is_primary else "#CBD5E1"
-            item_weight = "700" if is_primary else "500"
-            diag_svg.append(f"""  <text x="{spine_x + 28}" y="{by - 4}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.7">{escape(group_label.upper())}</text>
-  <text x="{spine_x + 28}" y="{by + 12}" fill="{item_color}" font-family="{FONT_MONO}" font-size="12.5" font-weight="{item_weight}">{escape(items_text)}</text>""")
+            diag_svg.append(f"""  <text x="{spine_x + 28}" y="{by - 4}" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="0.7">{escape(group_label.upper())}</text>
+  <text x="{spine_x + 28}" y="{by + 12}" fill="{GRAY_LIGHT}" font-family="{FONT_MONO}" font-size="12.5" font-weight="600">{escape(items_text)}</text>""")
             by += 49
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack and Security Arsenal Diagram">
 {section_defs("stack", extra_defs)}
 {top_neon_bar("stack", "main", x=4, y=6, delay="0.4s")}
 
-  <text x="4" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TECH STACK &amp; SECURITY ARSENAL</text>
-  <text x="{w - 4}" y="34" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="10.5">SYSTEMS ARCHITECTURE MAP</text>
+  <text x="4" y="34" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TECH STACK &amp; SECURITY ARSENAL</text>
+  <text x="{w - 4}" y="34" text-anchor="end" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="10.5">SYSTEMS ARCHITECTURE MAP</text>
 
 {chr(10).join(diag_svg)}
 
@@ -733,9 +728,8 @@ def build_project_card(
     desc_line1: str,
     desc_line2: str,
     tags: list[str],
-    primary: str,
-    highlight: str,
 ) -> str:
+    """Consistent color hierarchy across all 6 featured project items."""
     w, h = 415, 130
     prefix = f"proj{idx}"
     tag_parts = []
@@ -743,13 +737,11 @@ def build_project_card(
     for t_idx, t_label in enumerate(tags):
         if t_idx > 0:
             tag_parts.append(
-                f'  <text x="{x_c:.1f}" y="108" fill="#475569" font-family="{FONT_MONO}" font-size="11.5">·</text>'
+                f'  <text x="{x_c:.1f}" y="108" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="11.5">·</text>'
             )
             x_c += 14.0
-        t_color = highlight if t_idx == 0 else "#94A3B8"
-        t_weight = "600" if t_idx == 0 else "500"
         tag_parts.append(
-            f'  <text x="{x_c:.1f}" y="108" fill="{t_color}" font-family="{FONT_MONO}" font-size="11.5" font-weight="{t_weight}">#{escape(t_label)}</text>'
+            f'  <text x="{x_c:.1f}" y="108" fill="{GRAY_MUTED}" font-family="{FONT_MONO}" font-size="11.5" font-weight="500">#{escape(t_label)}</text>'
         )
         x_c += (len(t_label) + 1) * 7.3 + 8.0
 
@@ -758,51 +750,142 @@ def build_project_card(
 {section_defs(prefix)}
 {top_neon_bar(prefix, "main", x=4, y=6, delay=delay)}
 
-  <text x="4" y="34" fill="{primary}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700">{escape(name)}</text>
-  <text x="{w - 4}" y="33" text-anchor="end" fill="{primary}" fill-opacity="0.8" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(badge)}</text>
+  <text x="4" y="34" fill="{WHITE}" font-family="{FONT_MONO}" font-size="15.5" font-weight="700">{escape(name)}</text>
+  <text x="{w - 4}" y="33" text-anchor="end" fill="{NEON_PALE}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(badge)}</text>
 
-  <text x="4" y="60" fill="#E2E8F0" font-family="{FONT_SANS}" font-size="13">{escape(desc_line1)}</text>
-  <text x="4" y="80" fill="#94A3B8" font-family="{FONT_SANS}" font-size="13">{escape(desc_line2)}</text>
+  <text x="4" y="60" fill="{GRAY_LIGHT}" font-family="{FONT_SANS}" font-size="13">{escape(desc_line1)}</text>
+  <text x="4" y="80" fill="{GRAY_MUTED}" font-family="{FONT_SANS}" font-size="13">{escape(desc_line2)}</text>
 
 {chr(10).join(tag_parts)}
-  <text x="{w - 4}" y="108" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11">VIEW ↗</text>
+  <text x="{w - 4}" y="108" text-anchor="end" fill="{GRAY_MUTED}" font-family="{FONT_MONO}" font-size="11">VIEW ↗</text>
 
 {bottom_subtle_divider(w, h)}
 </svg>
 """
 
 
+def build_counter_timeline(target: int) -> tuple[float, list[tuple[float, int]]]:
+    """
+    Build a smooth pure-SMIL counter timeline:
+      - Phase 1: Count up 0 -> target in 1.6s
+      - Phase 2: Hold at target for 10.0s (t = 1.6s .. 11.6s)
+      - Phase 3: Count down target -> 0 in 1.2s (t = 11.6s .. 12.8s)
+      - Phase 4: Hold at 0 for 1.0s (t = 12.8s .. 13.8s)
+    Total loop duration = 13.8s.
+    Returns (total_dur, [(start_time, value), ...]) with strictly increasing start_time.
+    """
+    up_dur = 1.6
+    hold_top = 10.0
+    down_dur = 1.2
+    hold_zero = 1.0
+    total_dur = up_dur + hold_top + down_dur + hold_zero  # 13.8s
+
+    if target <= 0:
+        return total_dur, [(0.0, 0)]
+
+    # Choose up to 16 crisp ascending steps (exact 1-by-1 when target <= 16)
+    max_steps = 16
+    if target <= max_steps:
+        up_vals = list(range(0, target + 1))
+    else:
+        up_vals = [0]
+        for i in range(1, max_steps):
+            # Slight ease-out curve for crisp digital counter feel
+            frac = i / max_steps
+            eased = 1.0 - (1.0 - frac) ** 1.45
+            v = int(round(target * eased))
+            if v > up_vals[-1] and v < target:
+                up_vals.append(v)
+        up_vals.append(target)
+
+    events: list[tuple[float, int]] = []
+    # Phase 1: Count up (0 -> target, ending at up_dur when target becomes active)
+    up_intervals = len(up_vals) - 1
+    dt_up = up_dur / up_intervals
+    for i, val in enumerate(up_vals[:-1]):
+        events.append((round(i * dt_up, 4), val))
+
+    # Phase 2: Hold at target for 10.0s (from up_dur to up_dur + hold_top)
+    events.append((round(up_dur, 4), target))
+
+    # Phase 3: Count down (target -> 0 over 1.2s)
+    down_vals = list(reversed(up_vals))[1:]  # exclude target (already shown during hold)
+    dt_down = down_dur / len(down_vals)
+    t_down_start = up_dur + hold_top
+    for i, val in enumerate(down_vals[:-1]):
+        events.append((round(t_down_start + i * dt_down, 4), val))
+
+    # Phase 4: Hold at 0 for 2.0s (from up_dur + hold_top + down_dur to total_dur)
+    events.append((round(up_dur + hold_top + down_dur, 4), 0))
+    return total_dur, events
+
+
+def render_animated_counter(target: int, fill: str) -> str:
+    """Render overlapping <text> elements driven by discrete SMIL opacity animations."""
+    total_dur, events = build_counter_timeline(target)
+    unique_vals = sorted(set(v for _, v in events))
+
+    lines = []
+    for val in unique_vals:
+        key_times = []
+        opacities = []
+        prev_op = None
+        for t, ev_val in events:
+            op = "1" if ev_val == val else "0"
+            if op != prev_op:
+                kt = t / total_dur
+                key_times.append(f"{kt:.5f}".rstrip("0").rstrip(".") or "0")
+                opacities.append(op)
+                prev_op = op
+
+        # Ensure keyTimes always starts at "0"
+        if not key_times or key_times[0] != "0":
+            key_times.insert(0, "0")
+            opacities.insert(0, "0")
+
+        kt_str = ";".join(key_times)
+        op_str = ";".join(opacities)
+        init_op = opacities[0]
+        lines.append(
+            f'    <text x="0" y="30" fill="{fill}" font-family="{FONT_SANS}" font-size="26" font-weight="800" opacity="{init_op}">{val}'
+            f'<animate attributeName="opacity" calcMode="discrete" values="{op_str}" keyTimes="{kt_str}" dur="{total_dur:.1f}s" repeatCount="indefinite"/></text>'
+        )
+    return "\n".join(lines)
+
+
 def build_stats_card(stats: dict) -> str:
     w, h = 850, 200
     metrics = [
-        ("CONTRIBUTIONS", str(stats["contributions"]), "Last 12 months", True),
-        ("ACTIVE DAYS", str(stats["active_days"]), "Commit days", False),
-        ("PUBLIC REPOS", str(stats["public_repos"]), "Open-source", False),
-        ("FOLLOWERS", str(stats["followers"]), "GitHub network", False),
+        ("CONTRIBUTIONS", int(stats["contributions"]), "Last 12 months"),
+        ("ACTIVE DAYS", int(stats["active_days"]), "Commit days"),
+        ("PUBLIC REPOS", int(stats["public_repos"]), "Open-source"),
+        ("FOLLOWERS", int(stats["followers"]), "GitHub network"),
     ]
 
     metrics_svg = []
     positions = [(4, 62), (206, 62), (4, 134), (206, 134)]
-    for (label, val, sub, is_highlight), (tx, ty) in zip(metrics, positions):
-        val_color = "#00F5FF" if is_highlight else "#F8FAFC"
+    for (label, val, sub), (tx, ty) in zip(metrics, positions):
+        counter_svg = render_animated_counter(val, WHITE)
         metrics_svg.append(f"""  <g transform="translate({tx}, {ty})">
-    <text x="0" y="0" fill="#FF2E97" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(label)}</text>
-    <text x="0" y="30" fill="{val_color}" font-family="{FONT_SANS}" font-size="26" font-weight="800">{escape(val)}</text>
-    <text x="0" y="47" fill="#94A3B8" font-family="{FONT_SANS}" font-size="11">{escape(sub)}</text>
+    <text x="0" y="0" fill="{NEON_PALE}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">{escape(label)}</text>
+{counter_svg}
+    <text x="0" y="47" fill="{GRAY_MUTED}" font-family="{FONT_SANS}" font-size="11">{escape(sub)}</text>
   </g>""")
 
     langs = stats.get("languages") or FALLBACK_STATS["languages"]
+    # Ranked intensity ramp of electric blue-violet (reflects language ranking #1 -> #5)
+    bar_ramp = [NEON_BLUE, NEON_LIGHT, NEON_CORE, NEON_PALE, "#64748B"]
     bars_svg = []
     bar_x = 432
     bar_max_w = 414
     y_pos = 62
     for idx, (lang, pct) in enumerate(langs[:5]):
-        bar_color = "#FF2E97" if idx == 0 else "#00F5FF"
-        name_color = "#FF2E97" if idx == 0 else "#E2E8F0"
+        bar_color = bar_ramp[min(idx, len(bar_ramp) - 1)]
+        name_color = WHITE if idx == 0 else GRAY_LIGHT
         fill_w = max(8.0, (min(pct, 100.0) / 100.0) * bar_max_w)
         bars_svg.append(f"""  <g>
     <text x="{bar_x}" y="{y_pos}" fill="{name_color}" font-family="{FONT_MONO}" font-size="12" font-weight="600">{escape(lang)}</text>
-    <text x="{bar_x + bar_max_w}" y="{y_pos}" text-anchor="end" fill="#94A3B8" font-family="{FONT_MONO}" font-size="11.5">{pct:.1f}%</text>
+    <text x="{bar_x + bar_max_w}" y="{y_pos}" text-anchor="end" fill="{GRAY_MUTED}" font-family="{FONT_MONO}" font-size="11.5">{pct:.1f}%</text>
     <rect x="{bar_x}" y="{y_pos + 7}" width="{bar_max_w}" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
     <rect x="{bar_x}" y="{y_pos + 7}" width="{fill_w:.1f}" height="4.5" rx="2.25" fill="{bar_color}"/>
   </g>""")
@@ -815,14 +898,14 @@ def build_stats_card(stats: dict) -> str:
 
   <!-- Left Section: LIVE GITHUB ANALYTICS -->
 {top_neon_bar("stats", "left", x=4, y=6, delay="0.2s")}
-  <text x="4" y="34" fill="#FF2E97" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
+  <text x="4" y="34" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
 
   <line x1="406" y1="22" x2="406" y2="{h - 20}" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
   <!-- Right Section: TOP CODING LANGUAGES -->
 {top_neon_bar("stats", "right", x=432, y=6, delay="1.1s")}
-  <text x="432" y="34" fill="#00F5FF" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
-  <text x="{w - 4}" y="34" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="10.5">SYNC {escape(updated_str)}</text>
+  <text x="432" y="34" fill="{NEON_LIGHT}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
+  <text x="{w - 4}" y="34" text-anchor="end" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="10.5">SYNC {escape(updated_str)}</text>
 
 {chr(10).join(metrics_svg)}
 {chr(10).join(bars_svg)}
@@ -833,9 +916,10 @@ def build_stats_card(stats: dict) -> str:
 
 
 def build_contributions_graph(stats: dict) -> str:
+    """53-week GitHub contribution heatmap in monochrome electric blue-violet intensity ramp."""
     w, h = 850, 190
     cal = stats.get("calendar") or build_fallback_calendar()
-    total_contribs = stats.get("contributions", 147)
+    total_contribs = stats.get("contributions", 148)
 
     parsed = []
     for d_str, lv in cal:
@@ -856,9 +940,15 @@ def build_contributions_graph(stats: dict) -> str:
     cell = 11.6
     gap = 3.6
     step = cell + gap
-    max_col = max(1, min(52, (parsed[-1][0] - first_sun).days // 7))
 
-    level_opacity = {1: 0.28, 2: 0.54, 3: 0.78, 4: 1.0}
+    # Electric blue-violet monochrome intensity levels (brighter = more commits)
+    level_styles = {
+        1: ("#4F46E5", 0.42),
+        2: ("#6366F1", 0.70),
+        3: ("#60A5FA", 0.88),
+        4: ("#93C5FD", 1.00),
+    }
+
     cells_svg = []
     month_labels_svg = []
     seen_months = set()
@@ -876,7 +966,7 @@ def build_contributions_graph(stats: dict) -> str:
         if m_key not in seen_months and dt.day <= 7:
             seen_months.add(m_key)
             month_labels_svg.append(
-                f'  <text x="{cx:.1f}" y="{grid_y - 9}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">{month_names[dt.month - 1]}</text>'
+                f'  <text x="{cx:.1f}" y="{grid_y - 9}" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5">{month_names[dt.month - 1]}</text>'
             )
 
         if lv == 0:
@@ -884,9 +974,7 @@ def build_contributions_graph(stats: dict) -> str:
                 f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>'
             )
         else:
-            t = col / max(1, max_col)
-            col_hex = synthwave_color_at(t)
-            op = level_opacity.get(lv, 0.5)
+            col_hex, op = level_styles.get(lv, (NEON_CORE, 0.7))
             extra = ' filter="url(#contrib-peak-glow)"' if lv == 4 else ""
             cells_svg.append(
                 f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2.4" fill="{col_hex}" fill-opacity="{op:.2f}"{extra}/>'
@@ -894,29 +982,29 @@ def build_contributions_graph(stats: dict) -> str:
 
     day_labels = [(1, "Mon"), (3, "Wed"), (5, "Fri")]
     day_labels_svg = [
-        f'  <text x="4" y="{grid_y + r * step + 9.2:.1f}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">{name}</text>'
+        f'  <text x="4" y="{grid_y + r * step + 9.2:.1f}" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5">{name}</text>'
         for r, name in day_labels
     ]
 
     legend_x = w - 150
     legend_y = 24
     legend_cells = [
-        (0, "#FFFFFF", 0.06),
-        (1, "#FF007F", 0.30),
-        (2, "#C77DFF", 0.56),
-        (3, "#7B9EFF", 0.80),
-        (4, "#00F5FF", 1.00),
+        ("#FFFFFF", 0.06),
+        ("#4F46E5", 0.42),
+        ("#6366F1", 0.70),
+        ("#60A5FA", 0.88),
+        ("#93C5FD", 1.00),
     ]
     legend_svg = [
-        f'  <text x="{legend_x - 8}" y="{legend_y + 9.5}" text-anchor="end" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">Less</text>'
+        f'  <text x="{legend_x - 8}" y="{legend_y + 9.5}" text-anchor="end" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5">Less</text>'
     ]
-    for i, (_, l_hex, l_op) in enumerate(legend_cells):
+    for i, (l_hex, l_op) in enumerate(legend_cells):
         lx = legend_x + i * 15
         legend_svg.append(
             f'  <rect x="{lx}" y="{legend_y}" width="11" height="11" rx="2.2" fill="{l_hex}" fill-opacity="{l_op:.2f}"/>'
         )
     legend_svg.append(
-        f'  <text x="{legend_x + 5 * 15 + 4}" y="{legend_y + 9.5}" fill="#64748B" font-family="{FONT_MONO}" font-size="9.5">More</text>'
+        f'  <text x="{legend_x + 5 * 15 + 4}" y="{legend_y + 9.5}" fill="{GRAY_DIM}" font-family="{FONT_MONO}" font-size="9.5">More</text>'
     )
 
     extra_defs = """
@@ -933,8 +1021,8 @@ def build_contributions_graph(stats: dict) -> str:
 
 {top_neon_bar("contrib", "main", x=4, y=6, delay="0.6s")}
   <text x="4" y="34" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="1.0">
-    <tspan fill="#00F5FF">{total_contribs}</tspan>
-    <tspan fill="#E2E8F0"> CONTRIBUTIONS IN THE LAST YEAR</tspan>
+    <tspan fill="{NEON_BLUE}">{total_contribs}</tspan>
+    <tspan fill="{GRAY_LIGHT}"> CONTRIBUTIONS IN THE LAST YEAR</tspan>
   </text>
 
 {chr(10).join(legend_svg)}
@@ -953,8 +1041,8 @@ def build_footer_bar() -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Profile Footer">
 {section_defs("footer")}
 {top_neon_bar("footer", "main", x=bar_x, y=6, delay="1.2s")}
-  <text x="{w / 2:.0f}" y="31" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" fill="#94A3B8">
-    Muhammad Omar Haqqi  ·  <tspan fill="#FF2E97">@omarhaqqi24</tspan>  ·  <tspan fill="#00F5FF">@Lab-ICN</tspan>
+  <text x="{w / 2:.0f}" y="31" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" fill="{GRAY_MUTED}">
+    Muhammad Omar Haqqi  ·  <tspan fill="{NEON_BLUE}">@omarhaqqi24</tspan>  ·  <tspan fill="{NEON_PALE}">@Lab-ICN</tspan>
   </text>
 </svg>
 """
@@ -968,8 +1056,6 @@ PROJECTS = [
         "HTTPS WAF pre-filter using SSL_read uretprobe",
         "with token-based XSS & OJS vulnerability rules.",
         ["eBPF", "Go", "C"],
-        "#FF2E97",
-        "#00F5FF",
     ),
     (
         2,
@@ -978,8 +1064,6 @@ PROJECTS = [
         "High-speed HTTP request & header parser",
         "implemented directly in eBPF and Go userspace.",
         ["C", "Go", "Networking"],
-        "#00F5FF",
-        "#FF2E97",
     ),
     (
         3,
@@ -988,8 +1072,6 @@ PROJECTS = [
         "Linux AppArmor access control CTF platform",
         "designed for security lab practical exams.",
         ["AppArmor", "Python", "Docker"],
-        "#C77DFF",
-        "#00F5FF",
     ),
     (
         4,
@@ -998,8 +1080,6 @@ PROJECTS = [
         "Curated proof-of-concept payloads and scripts",
         "for Open Journal Systems (OJS) CVE analysis.",
         ["Python", "PHP", "Go"],
-        "#FF2E97",
-        "#00F5FF",
     ),
     (
         5,
@@ -1008,8 +1088,6 @@ PROJECTS = [
         "Food commodity monitoring platform for Sukabumi",
         "tracking prices, harvests, and supply balance.",
         ["TypeScript", "Laravel", "Docker"],
-        "#00F5FF",
-        "#FF2E97",
     ),
     (
         6,
@@ -1018,8 +1096,6 @@ PROJECTS = [
         "5G Core Network testbed with UERANSIM gNB/UE",
         "supporting Linux native, Compose, and K3s.",
         ["Open5GS", "Docker", "K3s"],
-        "#C77DFF",
-        "#FF2E97",
     ),
 ]
 
@@ -1042,9 +1118,9 @@ def main() -> None:
 
     write_svg("hero-banner.svg", build_hero_banner())
     write_svg("ultraman-head.svg", build_ultraman_ascii())
-    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", "#00F5FF", 202, "0.0s"))
-    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", "#C77DFF", 246, "0.9s"))
-    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", "#FF2E97", 182, "1.8s"))
+    write_svg("contact-linkedin.svg", build_contact_card("linkedin", "LinkedIn", "muhammadomarhaqqi", 202, "0.0s"))
+    write_svg("contact-email.svg", build_contact_card("email", "Email", "muhammadomarhaqqi@gmail.com", 247, "0.9s"))
+    write_svg("contact-instagram.svg", build_contact_card("instagram", "Instagram", "@m.omar.haqqi", 207, "1.8s"))
     write_svg("about-card.svg", build_about_card())
     write_svg("tech-stack.svg", build_tech_stack())
 

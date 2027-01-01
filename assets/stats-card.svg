@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="200" viewBox="0 0 850 200" role="img" aria-label="GitHub Analytics for omarhaqqi24">
   <defs>
     <linearGradient id="stats-neon-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF007F"/>
-      <stop offset="55%" stop-color="#C77DFF"/>
-      <stop offset="100%" stop-color="#00F5FF"/>
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="52%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
 
-    <!-- Pure white shimmer highlight -->
+    <!-- Bright electric blue shimmer highlight blending with the blue-violet bar -->
     <linearGradient id="stats-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.0"/>
-      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1.0"/>
-      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.80"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.0"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="1.0"/>
+      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.80"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
     </linearGradient>
 
     <filter id="stats-shimmer-glow" x="-60%" y="-450%" width="220%" height="1000%">
@@ -35,7 +35,7 @@
       <animate attributeName="x" from="-22.0" to="80.0" dur="2.6s" begin="0.2s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="4" y="34" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
+  <text x="4" y="34" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// LIVE GITHUB ANALYTICS</text>
 
   <line x1="406" y1="22" x2="406" y2="180" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
 
@@ -49,58 +49,111 @@
       <animate attributeName="x" from="406.0" to="508.0" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="432" y="34" fill="#00F5FF" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
+  <text x="432" y="34" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
   <text x="846" y="34" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SYNC 2027-01-01</text>
 
   <g transform="translate(4, 62)">
-    <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">CONTRIBUTIONS</text>
-    <text x="0" y="30" fill="#00F5FF" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">228</text>
+    <text x="0" y="0" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">CONTRIBUTIONS</text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="1">0<animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.00725;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">13<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.00725;0.01449;0.91667;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">26<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.01449;0.02174;0.91123;0.91667" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">38<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.02174;0.02899;0.9058;0.91123" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">50<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.02899;0.03623;0.90036;0.9058" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">62<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.03623;0.04348;0.89493;0.90036" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">73<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.04348;0.05072;0.88949;0.89493" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">84<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.05072;0.05797;0.88406;0.88949" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">94<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.05797;0.06522;0.87862;0.88406" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">103<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.06522;0.07246;0.87319;0.87862" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">112<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.07246;0.07971;0.86775;0.87319" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">121<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.07971;0.08696;0.86232;0.86775" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">128<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.08696;0.0942;0.85688;0.86232" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">135<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.0942;0.10145;0.85145;0.85688" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">141<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.10145;0.1087;0.84601;0.85145" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">145<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.1087;0.11594;0.84058;0.84601" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">148<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.11594;0.84058" dur="13.8s" repeatCount="indefinite"/></text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">Last 12 months</text>
   </g>
   <g transform="translate(206, 62)">
-    <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">ACTIVE DAYS</text>
-    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">94</text>
+    <text x="0" y="0" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">ACTIVE DAYS</text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="1">0<animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.00725;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">6<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.00725;0.01449;0.91667;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">12<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.01449;0.02174;0.91123;0.91667" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">18<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.02174;0.02899;0.9058;0.91123" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">24<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.02899;0.03623;0.90036;0.9058" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">29<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.03623;0.04348;0.89493;0.90036" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">35<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.04348;0.05072;0.88949;0.89493" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">40<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.05072;0.05797;0.88406;0.88949" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">44<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.05797;0.06522;0.87862;0.88406" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">49<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.06522;0.07246;0.87319;0.87862" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">53<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.07246;0.07971;0.86775;0.87319" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">57<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.07971;0.08696;0.86232;0.86775" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">61<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.08696;0.0942;0.85688;0.86232" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">64<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.0942;0.10145;0.85145;0.85688" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">67<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.10145;0.1087;0.84601;0.85145" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">69<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.1087;0.11594;0.84058;0.84601" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">70<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.11594;0.84058" dur="13.8s" repeatCount="indefinite"/></text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">Commit days</text>
   </g>
   <g transform="translate(4, 134)">
-    <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">PUBLIC REPOS</text>
-    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">14</text>
+    <text x="0" y="0" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">PUBLIC REPOS</text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="1">0<animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.00828;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">1<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.00828;0.01657;0.91512;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">2<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.01657;0.02485;0.90891;0.91512" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">3<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.02485;0.03312;0.90269;0.90891" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">4<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.03312;0.04141;0.89648;0.90269" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">5<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.04141;0.04969;0.89027;0.89648" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">6<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.04969;0.05797;0.88406;0.89027" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">7<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.05797;0.06625;0.87785;0.88406" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">8<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.06625;0.07454;0.87164;0.87785" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">9<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.07454;0.08282;0.86543;0.87164" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">10<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.08282;0.09109;0.85921;0.86543" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">11<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.09109;0.09938;0.853;0.85921" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">12<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.09938;0.10766;0.84679;0.853" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">13<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.10766;0.11594;0.84058;0.84679" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">14<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.11594;0.84058" dur="13.8s" repeatCount="indefinite"/></text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">Open-source</text>
   </g>
   <g transform="translate(206, 134)">
-    <text x="0" y="0" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">FOLLOWERS</text>
-    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">7</text>
+    <text x="0" y="0" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">FOLLOWERS</text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="1">0<animate attributeName="opacity" calcMode="discrete" values="1;0;1" keyTimes="0;0.01657;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">1<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.01657;0.03312;0.90269;0.92754" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">2<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.03312;0.04969;0.89027;0.90269" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">3<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.04969;0.06625;0.87785;0.89027" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">4<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.06625;0.08282;0.86543;0.87785" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">5<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.08282;0.09938;0.853;0.86543" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">6<animate attributeName="opacity" calcMode="discrete" values="0;1;0;1;0" keyTimes="0;0.09938;0.11594;0.84058;0.853" dur="13.8s" repeatCount="indefinite"/></text>
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" opacity="0">7<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.11594;0.84058" dur="13.8s" repeatCount="indefinite"/></text>
     <text x="0" y="47" fill="#94A3B8" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11">GitHub network</text>
   </g>
   <g>
-    <text x="432" y="62" fill="#FF2E97" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
-    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">76.6%</text>
+    <text x="432" y="62" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
+    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">77.6%</text>
     <rect x="432" y="69" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="69" width="317.1" height="4.5" rx="2.25" fill="#FF2E97"/>
+    <rect x="432" y="69" width="321.3" height="4.5" rx="2.25" fill="#60A5FA"/>
   </g>
   <g>
     <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TypeScript</text>
-    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">8.9%</text>
+    <text x="846" y="89" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">9.0%</text>
     <rect x="432" y="96" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="96" width="36.8" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="96" width="37.3" height="4.5" rx="2.25" fill="#818CF8"/>
   </g>
   <g>
     <text x="432" y="116" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">PHP</text>
     <text x="846" y="116" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">4.0%</text>
     <rect x="432" y="123" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="123" width="16.6" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="123" width="16.6" height="4.5" rx="2.25" fill="#6366F1"/>
   </g>
   <g>
     <text x="432" y="143" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Go</text>
-    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.8%</text>
+    <text x="846" y="143" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.9%</text>
     <rect x="432" y="150" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="150" width="15.7" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="150" width="16.1" height="4.5" rx="2.25" fill="#A5B4FC"/>
   </g>
   <g>
-    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
-    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.0%</text>
+    <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Blade</text>
+    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">2.4%</text>
     <rect x="432" y="177" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="177" width="12.4" height="4.5" rx="2.25" fill="#00F5FF"/>
+    <rect x="432" y="177" width="9.9" height="4.5" rx="2.25" fill="#64748B"/>
   </g>
 
   <!-- Subtle Bottom Section Divider -->
