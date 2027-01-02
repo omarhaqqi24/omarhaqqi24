@@ -50,7 +50,7 @@
     </rect>
   </g>
   <text x="432" y="34" fill="#818CF8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">// TOP CODING LANGUAGES</text>
-  <text x="846" y="34" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SYNC 2027-01-01</text>
+  <text x="846" y="34" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">SYNC 2027-01-02</text>
 
   <g transform="translate(4, 62)">
     <text x="0" y="0" fill="#A5B4FC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">CONTRIBUTIONS</text>
@@ -127,9 +127,9 @@
   </g>
   <g>
     <text x="432" y="62" fill="#F8FAFC" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">C</text>
-    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">76.5%</text>
+    <text x="846" y="62" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">76.4%</text>
     <rect x="432" y="69" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="69" width="316.7" height="4.5" rx="2.25" fill="#60A5FA"/>
+    <rect x="432" y="69" width="316.3" height="4.5" rx="2.25" fill="#60A5FA"/>
   </g>
   <g>
     <text x="432" y="89" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">TypeScript</text>
@@ -151,9 +151,9 @@
   </g>
   <g>
     <text x="432" y="170" fill="#E2E8F0" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">Python</text>
-    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.2%</text>
+    <text x="846" y="170" text-anchor="end" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3.3%</text>
     <rect x="432" y="177" width="414" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.10"/>
-    <rect x="432" y="177" width="13.2" height="4.5" rx="2.25" fill="#64748B"/>
+    <rect x="432" y="177" width="13.7" height="4.5" rx="2.25" fill="#64748B"/>
   </g>
 
   <!-- Subtle Bottom Section Divider -->

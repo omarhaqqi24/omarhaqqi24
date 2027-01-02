@@ -440,6 +440,7 @@
   <rect x="824.4" y="111.6" width="11.6" height="11.6" rx="2.4" fill="#6366F1" fill-opacity="0.70"/>
   <rect x="824.4" y="126.8" width="11.6" height="11.6" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>
   <rect x="824.4" y="142.0" width="11.6" height="11.6" rx="2.4" fill="#93C5FD" fill-opacity="1.00" filter="url(#contrib-peak-glow)"/>
+  <rect x="824.4" y="157.2" width="11.6" height="11.6" rx="2.4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.6"/>
 
   <!-- Subtle Bottom Section Divider -->
   <line x1="0" y1="189" x2="850" y2="189" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
